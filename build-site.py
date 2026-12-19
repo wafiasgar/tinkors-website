@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the static tinkors.com site into docs/ (served by GitHub Pages).
 
-Since 2026-12-19 the site is a single page: the playful home page
+Since 2026-12-19 the site is the playful home page plus the first playable
+game, Moki's Meadow (games/mokis-meadow, served at /mokis-meadow/). The home page is
 (home-playful-mockup.html), with the whiteboard and the Magnetic Alphabet
 Learning Kit section, served as the home page. The earlier pages (home, kit,
 about, the kit page in kit-product-mockup.html) and the Play games are no longer
@@ -24,8 +25,13 @@ LINKS = [
     ('href="kit.html#get"', 'href="#product"'),
     ('href="kit.html"', 'href="#product"'),
     ('href="about.html"', 'href="#product"'),
+] + [(f'https://www.tinkors.com/{g}', '/mokis-meadow/')
+     for g in ('play', 'mokis-forest')
 ] + [(f'https://www.tinkors.com/{g}', '#whiteboard')
-     for g in ('play', 'tikos-workshop', 'mokis-forest', 'pips-studio', 'nubis-world')]
+     for g in ('tikos-workshop', 'pips-studio', 'nubis-world')]
+# the first playable game, Moki's Meadow, is copied whole to /mokis-meadow/
+GAME = os.path.join(ROOT, 'games', 'mokis-meadow')
+GAME_URL = 'mokis-meadow'
 ASSET = re.compile(r'assets/[a-z0-9/_-]+\.(?:webp|png|jpg|svg|mp3)')
 
 
@@ -51,6 +57,19 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(os.path.join(ROOT, a), dst)
 
+    # Moki's Meadow: copy the game folder and add a way back to the home page
+    g_out = os.path.join(OUT, GAME_URL)
+    shutil.copytree(GAME, g_out)
+    gp = os.path.join(g_out, 'index.html')
+    g = open(gp, encoding='utf-8').read()
+    g = re.sub(r'<meta name="claude:search"[^>]*>\n', '', g)
+    g = g.replace('<title>Moki\'s Meadow</title>', '<title>Moki\'s Meadow | Tinkors</title>')
+    g = g.replace('<div class="small">Wonderwood · town 1 · first playable</div>',
+                  '<div class="small">Wonderwood · town 1 · first playable</div>\n'
+                  '    <a class="small" href="/" style="display:inline-block;margin-top:10px;color:inherit">← Back to tinkors.com</a>')
+    open(gp, 'w', encoding='utf-8').write(g)
+    n_game = sum(len(f) for _, _, f in os.walk(g_out))
+
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
@@ -64,7 +83,7 @@ def main():
         '<main><h1>Oops, this page wandered off.</h1><p>Let\u2019s get you back to Tinkors.</p>'
         '<a href="/">Go to the home page</a></main></html>\n')
 
-    print(f'built {OUT}: 1 page, {len(used)} files')
+    print(f'built {OUT}: home page ({len(used)} files) + /{GAME_URL}/ ({n_game} files)')
 
 
 if __name__ == '__main__':
