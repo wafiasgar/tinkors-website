@@ -39,7 +39,7 @@ body.on-light .top{color:var(--ink);background:rgba(251,246,236,.88);backdrop-fi
 body.scrolled .brand small{opacity:0;transform:translateY(-6px);pointer-events:none}
 .top nav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:15px}
 .top nav a{text-decoration:none;transition:opacity .3s}
-/* plain text links get an underline on hover; the Get the kit button keeps its own padding and border */
+/* plain text links get an underline on hover; the Buy now button keeps its own padding and border */
 .top nav a:not(.getkit){padding:6px 0;border-bottom:1.5px solid transparent}
 body.in-story .top nav a:not(.getkit){opacity:0;pointer-events:none}
 .top nav a:not(.getkit):hover{border-color:currentColor}
@@ -62,10 +62,11 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
 /* ---------- hero: a big magnetic whiteboard ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
 .wb{position:absolute;inset:100px 24px 40px;border-radius:30px;background:#e3ecf5;border:3px solid #b7c8da;box-shadow:0 40px 90px rgba(0,0,0,.45)}
-.wb-in{position:absolute;inset:16px;border-radius:18px;overflow:hidden;background-color:#f7fbfe;background-image:radial-gradient(circle,rgba(35,29,58,.09) 1.4px,transparent 1.8px);background-size:44px 44px;background-position:22px 22px}
-.wb-head{position:absolute;left:26px;top:14px;z-index:3;pointer-events:none}
-.wb-note{margin:0;font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;font-size:clamp(22px,2.2vw,30px);color:#1b76b6;transform:rotate(-2deg);white-space:nowrap}
-.hero .wordmark{color:var(--ink);font-size:min(25vw,42svh);bottom:-.07em;z-index:1}
+.wb-in{position:absolute;inset:16px;container-type:size;border-radius:18px;overflow:hidden;background-color:#f7fbfe;background-image:radial-gradient(circle,rgba(35,29,58,.09) 1.4px,transparent 1.8px);background-size:44px 44px;background-position:22px 22px}
+.wb-note{position:absolute;left:26px;top:14px;font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;font-size:clamp(22px,2.2vw,30px);color:#1b76b6;transform:rotate(-2deg);pointer-events:none;white-space:nowrap}
+/* the board wordmark scales with the board itself: never wider than the board allows, and never taller than half of it,
+   so letters and wordmark keep the same share of the board on every screen; the bottom edge trims it slightly */
+.hero .wordmark{color:var(--ink);font-size:min(29cqw,50cqh);bottom:-.16em;z-index:1}
 .hero .wordmark span{transition:color .15s}
 .hero .wordmark span.target{color:var(--teal)}
 .hero .wordmark .bl{display:inline-block;width:0;height:0}
@@ -268,8 +269,7 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
   .ghost{padding:10px 16px;font-size:14px}
   .wb{inset:70px 12px 30px;border-radius:22px}
   .wb-in{inset:10px;border-radius:14px}
-  .wb-head{left:14px;right:128px;top:10px}
-  .wb-note{font-size:19px;line-height:1.1;white-space:normal}
+  .wb-note{left:14px;right:128px;top:10px;font-size:19px;line-height:1.1;white-space:normal}
   .tray{top:8px;right:8px;width:112px;gap:2px}
   .slot-mk{width:118px;height:34px}
   .slot-er{width:80px;height:46px}
@@ -305,16 +305,14 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
     <a href="#story">How it works</a>
     <a href="#kit">The kit</a>
     <a href="#crew">The crew</a>
-    <a class="getkit" href="#kit">Get the kit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="getkit" href="https://buy.stripe.com/test_3cI6oG8sS1go3x12DV77O00">Buy now</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero" aria-label="Tinkors Magnetic Alphabet Learning Kit">
     <div class="wb"><div class="wb-in" id="wbIn">
-      <div class="wb-head">
-        <p class="wb-note" aria-hidden="true">Move the letters anywhere, or pick up the marker and write!</p>
-      </div>
+      <p class="wb-note" aria-hidden="true">Move the letters anywhere, or pick up the marker and write!</p>
       <canvas class="ink" id="ink" role="img" aria-label="Whiteboard drawing"></canvas>
       <div class="tray" id="tray" role="toolbar" aria-label="Whiteboard tools">
         <button type="button" class="slot slot-mk" data-tool="marker" aria-pressed="false" aria-label="Marker"><svg viewBox="-8 -4 194 40" aria-hidden="true"><use href="#mk-kit"/></svg></button>
@@ -539,7 +537,7 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
   function layoutLoose(hr) {
     const loose = heroLetters.filter(h => !h.placed);
     if (!loose.length) return;
-    const nr = document.querySelector('.wb-head').getBoundingClientRect();
+    const nr = document.querySelector('.wb-note').getBoundingClientRect();
     const top = Math.max(nr.bottom - hr.top, trayBox.b * (innerWidth <= 820 ? 1 : 0)) + 6;
     const bottom = Math.min(...glyphs.map(g => g.top)) - 6;
     // like the reference: a wide band in the middle, with clear space above, below and at the sides
