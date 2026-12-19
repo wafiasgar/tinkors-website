@@ -419,7 +419,7 @@ body.on-light .getkit:hover,body.on-light .bag:hover,body.on-dark-card .getkit:h
         <h1 id="kitTitle">Magnetic Alphabet Learning Kit</h1>
         <p class="lede">234 soft foam letters, a double-sided magnetic board and a clear case with a labelled spot for every letter. Everything a little reader needs to sound out, swap and spell their first words.</p>
 
-        <div class="price"><b id="price">$34.99</b><span>Mockup price</span></div>
+        <div class="price"><b id="price">$34.99</b></div>
 
         <p class="opt-label" id="packLbl">Choose a pack</p>
         <div class="opts" role="radiogroup" aria-labelledby="packLbl">
@@ -1031,7 +1031,7 @@ body.on-light .getkit:hover,body.on-light .bag:hover,body.on-dark-card .getkit:h
     document.querySelectorAll('.gal-main>div').forEach(v => v.classList.toggle('on', v.dataset.view === t.dataset.show));
   }));
 
-  /* ---------- pack, quantity and bag (mockup only) ---------- */
+  /* ---------- pack, quantity and bag (no checkout yet) ---------- */
   let q = 1, bag = 0;
   const qOut = document.getElementById('q'), price = document.getElementById('price');
   const packPrice = () => parseFloat(document.querySelector('input[name=pack]:checked').dataset.price);
@@ -1048,7 +1048,7 @@ body.on-light .getkit:hover,body.on-light .bag:hover,body.on-dark-card .getkit:h
     bagN.textContent = bag;
     bagBtn.setAttribute('aria-label', `Bag, ${bag} item${bag === 1 ? '' : 's'}`);
     bagBtn.classList.remove('bump'); void bagBtn.offsetWidth; bagBtn.classList.add('bump');
-    toast.textContent = `Added ${add} to your bag ✦ (mockup, no checkout)`;
+    toast.textContent = `Added ${add} to your bag ✦`;
     toast.classList.add('on');
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2600);
   }));
