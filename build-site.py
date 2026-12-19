@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build the static tinkors.com site into docs/ (served by GitHub Pages).
 
-Since 2026-12-19 the site is a single page: the Magnetic Alphabet Learning Kit
-page (kit-product-mockup.html) served as the home page. The earlier pages
-(home, kit, about) and the Play games are no longer published; they are still
-in the git history and their source files are left in this folder.
+Since 2026-12-19 the site is a single page: the playful home page
+(home-playful-mockup.html), with the whiteboard and the Magnetic Alphabet
+Learning Kit section, served as the home page. The earlier pages (home, kit,
+about, the kit page in kit-product-mockup.html) and the Play games are no longer
+published; they are still in the git history and their source files are left in
+this folder. Links on the page to those old pages are pointed at sections of
+this page when the site is built (see LINKS).
 
 Run:  python3 build-site.py
 Then commit docs/ and push; GitHub Pages republishes in a minute or two.
@@ -14,7 +17,15 @@ import os, re, shutil
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'docs')
 DOMAIN = 'www.tinkors.com'
-HOME = 'kit-product-mockup.html'
+HOME = 'home-playful-mockup.html'
+# old pages -> sections of the home page (kit and about -> the kit section,
+# Tinkors Play and the games -> the whiteboard, the playable part of the page)
+LINKS = [
+    ('href="kit.html#get"', 'href="#product"'),
+    ('href="kit.html"', 'href="#product"'),
+    ('href="about.html"', 'href="#product"'),
+] + [(f'https://www.tinkors.com/{g}', '#whiteboard')
+     for g in ('play', 'tikos-workshop', 'mokis-forest', 'pips-studio', 'nubis-world')]
 ASSET = re.compile(r'assets/[a-z0-9/_-]+\.(?:webp|png|jpg|svg|mp3)')
 
 
@@ -24,8 +35,13 @@ def main():
     os.makedirs(OUT)
 
     t = open(os.path.join(ROOT, HOME), encoding='utf-8').read()
-    # links to the old site go to the home page; the old pages are gone
+    # links to the old site go to this page; the old pages and the Play games are gone
+    for old, new in LINKS:
+        t = t.replace(old, new)
     t = t.replace('href="https://www.tinkors.com/"', 'href="/"')
+    # notes meant for the mockup, not for visitors
+    t = re.sub(r'<meta name="claude:search"[^>]*>\n', '', t)
+    t = re.sub(r'<!--\n  Design mockup:.*?-->\n', '', t, flags=re.S)
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(t)
 
     # copy only the files the page uses
