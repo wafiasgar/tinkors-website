@@ -755,5 +755,41 @@ window.addEventListener('resize',place);img.addEventListener('load',place);
 if(window.ResizeObserver){var ro=new ResizeObserver(place);ro.observe(stage);ro.observe(img);ro.observe(pill)}
 place()})();
 </script>
+<style>
+#heroKit .mag{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1);will-change:transform}
+#heroKit .mag.pull{transition:transform .16s ease-out}
+</style>
+<script>
+/* magnetic letters: on hover, each foam letter near the pointer is pulled toward it, the nearest the most */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var kit = document.getElementById('heroKit'), stage = kit && kit.closest('.stage'), sym = document.getElementById('art-kit');
+  var svg = kit && kit.querySelector('svg'), use = svg && svg.querySelector('use');
+  if (!stage || !sym || !use) return;
+  /* draw the art inline (a <use> copy can't move its parts); it is only used once on this page */
+  while (sym.firstChild) { var n = sym.firstChild; sym.removeChild(n); if (n.nodeName !== 'title') svg.appendChild(n); }
+  svg.removeChild(use);
+  var letters = [].filter.call(svg.querySelectorAll('g[font-family^="Fredoka"]'), function (g) { return g.querySelector('text'); });
+  var items = letters.map(function (g) { g.classList.add('mag'); var b = g.getBBox(); return { g: g, x: b.x + b.width / 2, y: b.y + b.height / 2, on: false }; });
+  var R = 170, PULL = 0.8, LIFT = 0.2, px = 0, py = 0, raf = 0;
+  function frame() {
+    raf = 0;
+    var m = svg.getScreenCTM(); if (!m) return;
+    var p = svg.createSVGPoint(); p.x = px; p.y = py; p = p.matrixTransform(m.inverse());
+    items.forEach(function (it) {
+      var dx = p.x - it.x, dy = p.y - it.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < R) {
+        var f = Math.pow(1 - d / R, 1.3);
+        it.g.classList.add('pull');
+        it.g.style.transform = 'translate(' + (dx * PULL * f).toFixed(1) + 'px,' + (dy * PULL * f).toFixed(1) + 'px) scale(' + (1 + LIFT * f).toFixed(3) + ')';
+        it.on = true;
+      } else if (it.on) { release(it); }
+    });
+  }
+  function release(it) { it.g.classList.remove('pull'); it.g.style.transform = ''; it.on = false; }
+  stage.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(frame); });
+  stage.addEventListener('pointerleave', function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } items.forEach(release); });
+})();
+</script>
 </body>
 </html>
