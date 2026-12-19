@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Local tooling
+.claude/
+
+# Not part of the website: prospect contact data and brand PDFs
+sales/
+*.pdf

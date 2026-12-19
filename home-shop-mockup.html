@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkors | Little minds. Big ideas.</title>
+<meta name="description" content="Tinkors makes educational toys that spark curiosity, inspire creativity and make learning fun. Meet our first kit, the Magnetic Alphabet Learning Kit, and the Tinkors crew.">
+<meta name="theme-color" content="#f5f5f7" id="themeColor">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fredoka is only used for the foam letters in the artwork and the jump game. -->
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#1d1d1f; --text-2:#6e6e73; --text-3:#86868b;
+  --page:#f5f5f7; --card:#fff; --line:#d2d2d7;
+  --blue:#0071e3; --blue-hover:#0077ed; --link:#0066cc; --link-dark:#2997ff; --new:#b64400;
+  --r:18px; --r-lg:28px;
+  --shadow:2px 4px 12px rgba(0,0,0,.08); --shadow-hover:2px 4px 16px rgba(0,0,0,.16);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad:max(22px,calc((100vw - 1240px) / 2));
+  /* current play buddy (set by JS) */
+  --bg:#f4c243; --accent:#4da99e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.47 var(--font);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:#fff;color:var(--link);padding:10px 16px;border-radius:8px;font-size:14px;box-shadow:0 2px 12px #0003}
+.skip:focus{top:52px}
+.wrap{padding:0 var(--pad)}
+.more::after{content:" ›";white-space:nowrap}
+
+/* ---------- announcement ---------- */
+.announce{position:relative;background:#fff;border-bottom:1px solid #e8e8ed;padding:13px 52px;text-align:center;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text)}
+.announce button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1;color:var(--text-2)}
+.announce button:hover{background:#f5f5f7;color:var(--text)}
+[hidden]{display:none!important}
+
+/* ---------- global nav ---------- */
+.gn{position:relative;z-index:200;height:48px;background:rgba(245,245,247,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.gn-in{height:48px;padding:0 var(--pad);display:flex;align-items:center;gap:8px}
+.gn-logo{display:flex;align-items:center;height:48px;margin-right:auto}
+.gn-logo img{height:19px;width:auto}
+.gn-list{display:flex;align-items:center;gap:clamp(8px,2.4vw,34px)}
+.gn-list a{display:flex;align-items:center;height:48px;font-size:12px;letter-spacing:-.01em;color:rgba(0,0,0,.8);text-decoration:none;transition:color .3s}
+.gn-list a:hover,.gn-list a[aria-current=page]{color:#000}
+.gn-list a[aria-current=page]{font-weight:600}
+.gn-buy{padding:5px 12px;border-radius:980px;background:var(--blue);color:#fff;font-size:12px;line-height:1.3334;letter-spacing:-.01em;white-space:nowrap}
+.gn-buy:hover{background:var(--blue-hover);text-decoration:none}
+.gn-menu{display:none;width:44px;height:48px;align-items:center;justify-content:center;margin-right:-12px}
+.gn-menu span{position:relative;display:block;width:17px;height:9px}
+.gn-menu span::before,.gn-menu span::after{content:"";position:absolute;left:0;width:17px;height:1.2px;background:#1d1d1f;transition:transform .3s,top .3s}
+.gn-menu span::before{top:0}.gn-menu span::after{top:8px}
+.gn-menu[aria-expanded=true] span::before{top:4px;transform:rotate(45deg)}
+.gn-menu[aria-expanded=true] span::after{top:4px;transform:rotate(-45deg)}
+
+/* ---------- local nav (sticky) ---------- */
+.ln{position:sticky;top:0;z-index:150;background:rgba(245,245,247,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.12)}
+.ln-in{height:52px;padding:0 var(--pad);display:flex;align-items:center;gap:26px}
+.ln-title{margin-right:auto;font-size:21px;line-height:1.1429;font-weight:600;letter-spacing:.011em;color:var(--text);white-space:nowrap}
+.ln-title:hover{text-decoration:none}
+.ln-links{display:flex;gap:24px}
+.ln-links a{font-size:12px;letter-spacing:-.01em;color:var(--text-2);white-space:nowrap;transition:color .3s}
+.ln-links a:hover{color:var(--text);text-decoration:none}
+.ln-links a[aria-current=true]{color:var(--text)}
+.sec,#hero{scroll-margin-top:30px}
+
+/* ---------- buttons, labels, section heads ---------- */
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:26px}
+.btn{display:inline-block;padding:11px 21px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px;line-height:1.1765;letter-spacing:-.022em;text-align:center;transition:background .2s}
+.btn:hover{background:var(--blue-hover);text-decoration:none}
+.btn.small{font-size:14px;line-height:1.2858;letter-spacing:-.016em;padding:8px 16px}
+.link{font-size:17px}
+.eyebrow{display:block;font-size:17px;line-height:1.2353;font-weight:600;color:var(--new)}
+.sec{padding-top:80px}
+.sh-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.sh{font-size:28px;line-height:1.1429;font-weight:600;letter-spacing:.007em;max-width:30em;text-wrap:balance}
+.sh span{color:var(--text-2)}
+.sh-row .link{font-size:17px;white-space:nowrap;padding-bottom:2px}
+.paddles{display:flex;gap:14px;flex:none}
+.paddle{width:36px;height:36px;border-radius:50%;background:rgba(210,210,215,.64);display:grid;place-items:center;color:rgba(0,0,0,.56);transition:background .2s,color .2s}
+.paddle:hover{background:rgba(190,190,196,.8);color:rgba(0,0,0,.8)}
+.paddle svg{width:9px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);transition:box-shadow .3s,transform .3s}
+.card.lift:hover{box-shadow:var(--shadow-hover);transform:scale(1.012)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.hero h1{margin-top:8px;font-size:clamp(44px,6vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+.lede{margin-top:18px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--text-2);max-width:26em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.facts span{padding:6px 14px;border-radius:980px;background:#e8e8ed;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text)}
+.stage{position:relative;aspect-ratio:1/.86;border-radius:var(--r-lg);background:color-mix(in srgb,var(--bg) 16%,#fff);box-shadow:var(--shadow);overflow:hidden;transition:background .6s}
+.stage .kit{position:absolute;right:3%;top:6%;width:80%;transform:rotate(var(--tilt,0deg));transform-origin:60% 60%;transition:transform .2s linear}
+.stage .kit svg{width:100%;height:auto;aspect-ratio:760/600}
+.buddy{position:absolute;left:4%;bottom:-1%;height:56%;width:auto;z-index:2;filter:drop-shadow(0 14px 16px #00000022)}
+.buddy.pop{animation:buddyPop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes buddyPop{from{transform:translateY(18px) scale(.93);opacity:0}}
+.switch-row{display:flex;flex-direction:column;align-items:center;margin-top:28px;text-align:center}
+.switcher{display:flex;align-items:center;gap:14px}
+.name-pill{display:flex;align-items:baseline;gap:8px;min-width:230px;justify-content:center;padding:9px 22px;border-radius:980px;background:#fff;box-shadow:var(--shadow)}
+.name-pill::before{content:"";align-self:center;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px #0000001f;transition:background .4s}
+.name-pill b{font-size:19px;font-weight:600;letter-spacing:.012em}
+.name-pill small{font-size:14px;color:var(--text-2)}
+.buddy-line{margin-top:16px;max-width:44em;font-size:17px;color:var(--text-2);min-height:3em;text-wrap:balance}
+.dots-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.dots{display:flex;gap:2px}
+.dots button{display:block;position:relative;width:24px;height:24px}
+.dots button::after{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#86868b;opacity:.5;transition:opacity .3s,background .3s}
+.dots button.on::after{background:var(--text);opacity:1}
+.auto-btn{width:36px;height:36px;border-radius:50%;background:rgba(210,210,215,.64);display:grid;place-items:center;color:rgba(0,0,0,.64)}
+.auto-btn:hover{background:rgba(190,190,196,.8)}
+
+/* ---------- chips (page ribbon) ---------- */
+.chips{display:none;gap:10px;margin-top:44px;padding:4px var(--pad) 8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:8px 18px;border-radius:980px;background:#fff;box-shadow:inset 0 0 0 1px #d2d2d7;color:var(--text);font-size:14px;line-height:1.43;letter-spacing:-.016em;transition:box-shadow .2s,background .2s}
+.chips a:hover{text-decoration:none;box-shadow:inset 0 0 0 1px #86868b}
+
+/* ---------- story: four reasons around the board ---------- */
+.story{overflow-x:clip}
+.story-grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.story-grid .center{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:38px 28px 0;border-radius:var(--r-lg);background:color-mix(in srgb,#4da99e 15%,#fff);box-shadow:var(--shadow);overflow:hidden}
+.foam{display:flex;gap:.06em;font:600 clamp(76px,9.4vw,132px)/1 'Fredoka','Arial Rounded MT Bold',var(--font);letter-spacing:0;transform:rotate(var(--spin,0deg));transition:transform .2s linear}
+.foam span{color:#35a8e8;text-shadow:0 .05em 0 #1b76b6,0 .12em .14em #0000002b}
+.foam span.v{color:#ef3e52;text-shadow:0 .05em 0 #b62a3b,0 .12em .14em #0000002b}
+.foam span:nth-child(1){transform:rotate(-7deg)}.foam span:nth-child(2){transform:translateY(-.06em) rotate(4deg)}.foam span:nth-child(3){transform:rotate(-3deg)}
+.story-grid .center img{height:clamp(230px,25vw,340px);width:auto;margin-top:14px;filter:drop-shadow(0 12px 14px #0000001f)}
+.fcard{padding:26px 26px 22px;display:flex;flex-direction:column}
+.fcard:nth-of-type(1){grid-column:1;grid-row:1}.fcard:nth-of-type(2){grid-column:3;grid-row:1}
+.fcard:nth-of-type(3){grid-column:1;grid-row:2}.fcard:nth-of-type(4){grid-column:3;grid-row:2}
+.fcard h3{font-size:21px;line-height:1.1905;font-weight:600;letter-spacing:.011em}
+.fcard p{margin-top:8px;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text-2)}
+.fcard .ico{margin-top:auto;padding-top:18px;height:98px;display:flex;align-items:flex-end}
+.fcard .ico svg{height:64px;width:auto}
+.js .fcard{opacity:0;transform:translateX(calc(var(--from) * 46px));transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.js .fcard.in{opacity:1;transform:none}
+.js .fcard:nth-of-type(2){transition-delay:.08s}.js .fcard:nth-of-type(3){transition-delay:.16s}.js .fcard:nth-of-type(4){transition-delay:.24s}
+
+/* ---------- statement ---------- */
+.arch-card{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px 40px;border-radius:var(--r-lg);padding:44px 56px;overflow:hidden}
+.arch-card h2{font-size:clamp(40px,5.6vw,76px);line-height:1.04;font-weight:600;letter-spacing:-.02em;background:linear-gradient(90deg,#613597,#4592df 34%,#4da99e 58%,#f4a733 80%,#ea772f);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.arch-card p{margin-top:16px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:var(--text-2);max-width:24em}
+.arch-card .link{display:inline-block;margin-top:18px}
+.arch-card .case{max-width:520px;width:100%;margin:0 auto}
+.arch-card .case svg{width:100%;height:auto}
+[data-reveal]{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.js [data-reveal]:not(.in){opacity:0;transform:translateY(34px)}
+
+/* ---------- duo ---------- */
+.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo-grid figure{display:flex;flex-direction:column;padding:34px 34px 18px;overflow:hidden}
+.duo-grid figcaption{font-size:28px;line-height:1.1429;font-weight:600;letter-spacing:.007em}
+.duo-grid figcaption small{display:block;margin-top:8px;font-size:17px;line-height:1.47;font-weight:400;letter-spacing:-.022em;color:var(--text-2);max-width:26em}
+.duo-grid svg{width:100%;height:auto;max-width:560px;margin:14px auto 0}
+
+/* ---------- what's in the box ---------- */
+.box-grid{display:grid;grid-template-columns:repeat(6,1fr);padding:38px 12px 34px}
+.box-grid li{padding:0 14px;text-align:center}
+.box-grid li + li{border-left:1px solid #e8e8ed}
+.box-grid .num{display:block;font-size:48px;line-height:1.0834;font-weight:600;letter-spacing:-.003em;color:var(--n,var(--text))}
+.box-grid b{display:block;margin-top:10px;font-size:17px;line-height:1.2353;font-weight:600}
+.box-grid small{display:block;margin-top:4px;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text-2)}
+.fine{margin-top:16px;font-size:12px;line-height:1.3334;letter-spacing:-.01em;color:var(--text-2)}
+
+/* ---------- questions ---------- */
+.faq-list{padding:4px 34px;border-radius:var(--r-lg)}
+.faq-list details + details{border-top:1px solid #e8e8ed}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:21px;line-height:1.1905;font-weight:600;letter-spacing:.011em;cursor:pointer;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"";flex:none;width:12px;height:12px;margin-right:4px;border-right:2px solid var(--text-2);border-bottom:2px solid var(--text-2);transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.faq-list details[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.faq-list details p{padding:0 40px 24px 0;max-width:46em;color:var(--text-2)}
+
+/* ---------- shelves ---------- */
+.shelf{display:flex;gap:20px;padding:6px var(--pad) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.shelf > *{flex:none;scroll-snap-align:start}
+.mate{width:clamp(280px,27vw,330px);display:flex;flex-direction:column;overflow:hidden}
+.mate .pic{height:300px;display:flex;align-items:flex-end;justify-content:center;padding-top:26px;background:color-mix(in srgb,var(--c) 18%,#fff)}
+.mate .pic img{height:100%;width:auto;max-width:86%;object-fit:contain;object-position:bottom}
+.mate .body{display:flex;flex-direction:column;flex:1;padding:22px 26px 26px}
+.mate .role{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.3334;font-weight:600;color:var(--new)}
+.mate .role::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0000001f}
+.mate h3{margin-top:8px;font-size:28px;line-height:1.1429;font-weight:600;letter-spacing:.007em}
+.mate p{margin-top:8px;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text-2)}
+.mate .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px}
+.textlink{font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--link)}
+.textlink::after{content:" ›"}
+.textlink:hover{text-decoration:underline}
+
+/* ---------- get the kit ---------- */
+.get-card{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:520px;padding:64px 56px;border-radius:var(--r-lg);background:#000;color:#f5f5f7;overflow:hidden}
+.sticker{display:inline-block;padding:5px 12px;border-radius:980px;background:#f4c243;color:#1d1d1f;font-size:12px;line-height:1.3334;font-weight:600}
+.big-words{margin-top:16px;font-size:clamp(44px,6.6vw,88px);line-height:1.03;font-weight:600;letter-spacing:-.018em}
+.big-words span{display:inline-block;margin-right:.24em}
+.get-card .buy p{margin-top:18px;font-size:21px;line-height:1.381;letter-spacing:.011em;color:#a1a1a6;max-width:24em}
+.get-card .link{color:var(--link-dark)}
+.get-card small{display:block;margin-top:26px;font-size:12px;line-height:1.5;color:#86868b;max-width:46em}
+.flyer{position:relative;align-self:stretch;min-height:300px}
+.flyer::before{content:"";position:absolute;inset:8% 0 0 0;background:radial-gradient(50% 50% at 50% 60%,#4592df77,transparent 72%)}
+.flyer img{position:absolute;left:50%;top:50%;height:min(420px,96%);width:auto;transform:translate(calc(-50% + var(--fly,0) * 1px),-50%) rotate(calc(var(--fly,0) * .12deg));transition:transform .25s linear}
+
+/* ---------- play ideas ---------- */
+.icards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.icard{padding:14px 14px 24px}
+.icard .pic{height:150px;border-radius:12px;display:grid;place-items:center}
+.icard h3{margin:18px 12px 0;font-size:21px;line-height:1.1905;font-weight:600;letter-spacing:.011em}
+.icard p{margin:8px 12px 0;font-size:14px;line-height:1.43;letter-spacing:-.016em;color:var(--text-2)}
+
+/* ---------- jump game ---------- */
+.game{position:relative;height:300px;border-radius:var(--r-lg);overflow:hidden}
+.game canvas{display:block;width:100%;height:100%;border-radius:inherit;touch-action:manipulation}
+.game canvas:focus-visible{outline-offset:-4px}
+.hud{position:absolute;left:24px;right:24px;top:18px;display:flex;justify-content:space-between;font-size:14px;color:var(--text-2);pointer-events:none}
+.hud b{color:var(--text);font-weight:600}
+.hud .letters{font-family:'Fredoka',var(--font);font-weight:600;letter-spacing:.2em;color:var(--text)}
+.game .start{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:11px 21px;border-radius:980px;background:var(--blue);color:#fff;font-size:17px;line-height:1.1765;white-space:nowrap}
+.game .start:hover{background:var(--blue-hover)}
+.game-note{margin-top:14px;text-align:center;font-size:14px;color:var(--text-2)}
+
+/* ---------- footer ---------- */
+.gf{margin-top:80px;padding-bottom:22px;font-size:12px;line-height:1.3334;letter-spacing:-.01em;color:var(--text-2)}
+.hello{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 34px;padding:30px 38px;border-radius:var(--r-lg)}
+.hello .crew-row{display:flex;align-items:flex-end;gap:2px}
+.hello .crew-row img{height:74px;width:auto}
+.hello h2{font-size:28px;line-height:1.1429;font-weight:600;letter-spacing:.007em;color:var(--text)}
+.hello p{margin-top:4px;font-size:14px;line-height:1.43;color:var(--text-2);max-width:44em}
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:0 40px;padding:34px 0 18px;border-bottom:1px solid var(--line)}
+.dir h2{font-size:12px;line-height:1.3334;font-weight:600;color:var(--text);margin-bottom:.8em}
+.dir li{margin-bottom:.8em}
+.dir a{color:#424245}
+.dir a:hover{color:var(--text)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;padding-top:17px}
+
+/* ---------- medium ---------- */
+@media (max-width:1068px){
+  .hero-grid{gap:28px}
+  .lede{font-size:19px}
+  .icards{grid-template-columns:repeat(2,1fr)}
+  .get-card{padding:52px 40px}
+  .arch-card{padding:40px}
+  .box-grid{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .box-grid li:nth-child(4){border-left:0}
+}
+@media (max-width:899px){
+  .ln-links{display:none}
+  .chips{display:flex}
+}
+/* ---------- nav collapses / single column ---------- */
+@media (max-width:833px){
+  .gn-menu{display:flex}
+  .gn-list{display:block;position:absolute;top:48px;left:0;right:0;height:calc(100vh - 48px);height:calc(100dvh - 48px);margin:0;padding:26px 48px 40px;background:var(--page);overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+  .gn.open{background:var(--page)}
+  .gn.open .gn-list{visibility:visible;opacity:1;transition:opacity .3s}
+  .gn-list a{height:auto;padding:6px 0;font-size:28px;line-height:1.1429;font-weight:600;letter-spacing:.007em;color:var(--text)}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1fr}
+  .story-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .story-grid .center{grid-column:1 / -1;grid-row:auto}
+  .story-grid .fcard{grid-column:auto!important;grid-row:auto!important}
+  .arch-card{grid-template-columns:1fr;text-align:center;padding:44px 28px 20px}
+  .arch-card p{margin-left:auto;margin-right:auto}
+  .get-card{grid-template-columns:1fr;padding:48px 30px 0}
+  .flyer{min-height:280px}
+  .hello{grid-template-columns:1fr;padding:28px}
+}
+/* ---------- small ---------- */
+@media (max-width:734px){
+  .sec{padding-top:56px}
+  .sh{font-size:24px;line-height:1.1667;letter-spacing:.009em}
+  .sh-row{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+  .paddles{display:none}
+  .js .fcard{transform:translateY(30px)}
+  .game .start{top:38%}
+  .btn{font-size:14px;line-height:1.2858;padding:9px 18px}
+  .lede{font-size:17px}
+  .chips{margin-top:32px}
+  .name-pill{min-width:200px}
+  .story-grid{grid-template-columns:1fr}
+  .fcard .ico{height:auto;padding-top:14px}
+  .duo-grid{grid-template-columns:1fr}
+  .duo-grid figure{padding:26px 24px 12px}
+  .duo-grid figcaption{font-size:24px}
+  .ln-title{font-size:17px}
+  .ln-in{height:48px}
+  .box-grid{grid-template-columns:repeat(2,1fr);padding:30px 6px 26px}
+  .box-grid li:nth-child(odd){border-left:0}
+  .box-grid li:nth-child(4){border-left:1px solid #e8e8ed}
+  .box-grid .num{font-size:40px}
+  .faq-list{padding:2px 22px}
+  .faq-list summary{font-size:19px;padding:18px 0}
+  .faq-list details p{padding-right:0}
+  .mate{width:78vw;max-width:320px}
+  .mate .pic{height:260px}
+  .icards{display:flex;gap:14px;margin:0 calc(var(--pad) * -1);padding:6px var(--pad) 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none}
+  .icards::-webkit-scrollbar{display:none}
+  .icard{flex:none;width:74vw;max-width:300px;scroll-snap-align:start}
+  .game{height:260px}
+  .hud{left:16px;right:16px;top:14px;font-size:12px}
+  .dir{grid-template-columns:1fr 1fr;gap:10px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false"><symbol id="art-kit" viewBox="0 0 760 600"><title>The Tinkors magnetic alphabet kit: a clear storage case with labelled compartments of red vowel and blue consonant foam letters, a magnetic board spelling ant, a red eraser and three markers</title><ellipse cx="390" cy="566" rx="340" ry="22" fill="#2a1b52" opacity=".08"/><rect x="78" y="44" width="620" height="360" rx="27.9" fill="#2a1b52" opacity=".10"/><rect x="70" y="30" width="620" height="360" rx="27.9" fill="#e3ecf5" stroke="#b7c8da" stroke-width="3"/><rect x="88.6" y="48.6" width="582.8" height="322.8" rx="17.4" fill="#f3f8fc"/><rect x="90.6" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="133.3" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ef3e52" opacity=".32">a</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="129.4" y="124.8" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">a</text><text x="129" y="123.6" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">a</text><text x="128.6" y="122.4" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">a</text><text x="128.2" y="121.2" fill="#ef3e52" stroke="#ef3e52" stroke-width="2.6">a</text></g><rect x="95.6" y="55.6" width="30" height="16.1" rx="4" fill="#e0384b"/><text x="110.6" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Aa</text><rect x="173.9" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="216.6" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">b</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="212.7" y="124.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">b</text><text x="212.3" y="123.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">b</text><text x="211.8" y="122.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">b</text><text x="211.4" y="121.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">b</text></g><rect x="178.9" y="55.6" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="193.8" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Bb</text><rect x="257.1" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="299.8" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">c</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="295.9" y="124.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">c</text><text x="295.5" y="123.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">c</text><text x="295.1" y="122.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">c</text><text x="294.7" y="121.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">c</text></g><rect x="262.1" y="55.6" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="277.1" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Cc</text><rect x="340.4" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="383.1" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">d</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="379.2" y="124.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">d</text><text x="378.8" y="123.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">d</text><text x="378.4" y="122.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">d</text><text x="377.9" y="121.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">d</text></g><rect x="345.4" y="55.6" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="360.4" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Dd</text><rect x="423.6" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="466.4" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ef3e52" opacity=".32">e</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="462.5" y="124.8" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">e</text><text x="462" y="123.6" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">e</text><text x="461.6" y="122.4" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">e</text><text x="461.2" y="121.2" fill="#ef3e52" stroke="#ef3e52" stroke-width="2.6">e</text></g><rect x="428.6" y="55.6" width="30" height="16.1" rx="4" fill="#e0384b"/><text x="443.6" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ee</text><rect x="506.9" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="549.6" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">f</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="545.7" y="124.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">f</text><text x="545.3" y="123.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">f</text><text x="544.9" y="122.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">f</text><text x="544.4" y="121.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">f</text></g><rect x="511.9" y="55.6" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="526.9" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ff</text><rect x="590.1" y="50.6" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="632.9" y="113" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">g</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="629" y="124.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">g</text><text x="628.5" y="123.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">g</text><text x="628.1" y="122.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">g</text><text x="627.7" y="121.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">g</text></g><rect x="595.1" y="55.6" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="610.1" y="67.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Gg</text><rect x="90.6" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="133.3" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">h</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="129.4" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">h</text><text x="129" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">h</text><text x="128.6" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">h</text><text x="128.2" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">h</text></g><rect x="95.6" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="110.6" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Hh</text><rect x="173.9" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="216.6" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ef3e52" opacity=".32">i</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="212.7" y="205.5" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">i</text><text x="212.3" y="204.3" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">i</text><text x="211.8" y="203.1" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">i</text><text x="211.4" y="201.9" fill="#ef3e52" stroke="#ef3e52" stroke-width="2.6">i</text></g><rect x="178.9" y="136.3" width="30" height="16.1" rx="4" fill="#e0384b"/><text x="193.8" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ii</text><rect x="257.1" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="299.8" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">j</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="295.9" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">j</text><text x="295.5" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">j</text><text x="295.1" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">j</text><text x="294.7" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">j</text></g><rect x="262.1" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="277.1" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Jj</text><rect x="340.4" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="383.1" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">k</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="379.2" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">k</text><text x="378.8" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">k</text><text x="378.4" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">k</text><text x="377.9" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">k</text></g><rect x="345.4" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="360.4" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Kk</text><rect x="423.6" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="466.4" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">l</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="462.5" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">l</text><text x="462" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">l</text><text x="461.6" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">l</text><text x="461.2" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">l</text></g><rect x="428.6" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="443.6" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ll</text><rect x="506.9" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="549.6" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">m</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="545.7" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">m</text><text x="545.3" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">m</text><text x="544.9" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">m</text><text x="544.4" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">m</text></g><rect x="511.9" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="526.9" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Mm</text><rect x="590.1" y="131.3" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="632.9" y="193.7" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">n</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="629" y="205.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">n</text><text x="628.5" y="204.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">n</text><text x="628.1" y="203.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">n</text><text x="627.7" y="201.9" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">n</text></g><rect x="595.1" y="136.3" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="610.1" y="148.4" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Nn</text><rect x="90.6" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="133.3" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ef3e52" opacity=".32">o</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="129.4" y="286.2" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">o</text><text x="129" y="285" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">o</text><text x="128.6" y="283.8" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">o</text><text x="128.2" y="282.6" fill="#ef3e52" stroke="#ef3e52" stroke-width="2.6">o</text></g><rect x="95.6" y="217" width="30" height="16.1" rx="4" fill="#e0384b"/><text x="110.6" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Oo</text><rect x="173.9" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="216.6" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">p</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="212.7" y="286.2" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">p</text><text x="212.3" y="285" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">p</text><text x="211.8" y="283.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">p</text><text x="211.4" y="282.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">p</text></g><rect x="178.9" y="217" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="193.8" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Pp</text><rect x="257.1" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="299.8" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">q</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="295.9" y="286.2" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">q</text><text x="295.5" y="285" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">q</text><text x="295.1" y="283.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">q</text><text x="294.7" y="282.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">q</text></g><rect x="262.1" y="217" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="277.1" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Qq</text><rect x="340.4" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="383.1" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">r</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="379.2" y="286.2" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">r</text><text x="378.8" y="285" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">r</text><text x="378.4" y="283.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">r</text><text x="377.9" y="282.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">r</text></g><rect x="345.4" y="217" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="360.4" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Rr</text><rect x="423.6" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="466.4" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">s</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="462.5" y="286.2" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">s</text><text x="462" y="285" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">s</text><text x="461.6" y="283.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">s</text><text x="461.2" y="282.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">s</text></g><rect x="428.6" y="217" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="443.6" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ss</text><rect x="506.9" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="549.6" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">t</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="545.7" y="286.2" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">t</text><text x="545.3" y="285" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">t</text><text x="544.9" y="283.8" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">t</text><text x="544.4" y="282.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">t</text></g><rect x="511.9" y="217" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="526.9" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Tt</text><rect x="590.1" y="212" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="632.9" y="274.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ef3e52" opacity=".32">u</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="629" y="286.2" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">u</text><text x="628.5" y="285" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">u</text><text x="628.1" y="283.8" fill="#b1223a" stroke="#b1223a" stroke-width="2.6">u</text><text x="627.7" y="282.6" fill="#ef3e52" stroke="#ef3e52" stroke-width="2.6">u</text></g><rect x="595.1" y="217" width="30" height="16.1" rx="4" fill="#e0384b"/><text x="610.1" y="229.1" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Uu</text><rect x="90.6" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="133.3" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">v</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="129.4" y="366.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">v</text><text x="129" y="365.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">v</text><text x="128.6" y="364.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">v</text><text x="128.2" y="363.3" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">v</text></g><rect x="95.6" y="297.7" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="110.6" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Vv</text><rect x="173.9" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="216.6" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">w</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="212.7" y="366.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">w</text><text x="212.3" y="365.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">w</text><text x="211.8" y="364.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">w</text><text x="211.4" y="363.3" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">w</text></g><rect x="178.9" y="297.7" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="193.8" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Ww</text><rect x="257.1" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="299.8" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">x</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="295.9" y="366.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">x</text><text x="295.5" y="365.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">x</text><text x="295.1" y="364.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">x</text><text x="294.7" y="363.3" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">x</text></g><rect x="262.1" y="297.7" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="277.1" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Xx</text><rect x="340.4" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="383.1" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">y</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="379.2" y="366.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">y</text><text x="378.8" y="365.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">y</text><text x="378.4" y="364.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">y</text><text x="377.9" y="363.3" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">y</text></g><rect x="345.4" y="297.7" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="360.4" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Yy</text><rect x="423.6" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="466.4" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#35a8e8" opacity=".32">z</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="462.5" y="366.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">z</text><text x="462" y="365.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">z</text><text x="461.6" y="364.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="2.6">z</text><text x="461.2" y="363.3" fill="#35a8e8" stroke="#35a8e8" stroke-width="2.6">z</text></g><rect x="428.6" y="297.7" width="30" height="16.1" rx="4" fill="#2a7fd0"/><text x="443.6" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">Zz</text><rect x="506.9" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="549.6" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ffb3c8" opacity=".32">!</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="545.7" y="366.9" fill="#df7895" stroke="#df7895" stroke-width="2.6">!</text><text x="545.3" y="365.7" fill="#df7895" stroke="#df7895" stroke-width="2.6">!</text><text x="544.9" y="364.5" fill="#df7895" stroke="#df7895" stroke-width="2.6">!</text><text x="544.4" y="363.3" fill="#ffb3c8" stroke="#ffb3c8" stroke-width="2.6">!</text></g><rect x="511.9" y="297.7" width="30" height="16.1" rx="4" fill="#e06f8f"/><text x="526.9" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">!?</text><rect x="590.1" y="292.7" width="79.3" height="76.7" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="632.9" y="355.1" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" fill="#ffb3c8" opacity=".32">?</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="51.6" text-anchor="middle" stroke-linejoin="round"><text x="629" y="366.9" fill="#df7895" stroke="#df7895" stroke-width="2.6">?</text><text x="628.5" y="365.7" fill="#df7895" stroke="#df7895" stroke-width="2.6">?</text><text x="628.1" y="364.5" fill="#df7895" stroke="#df7895" stroke-width="2.6">?</text><text x="627.7" y="363.3" fill="#ffb3c8" stroke="#ffb3c8" stroke-width="2.6">?</text></g><rect x="595.1" y="297.7" width="30" height="16.1" rx="4" fill="#e06f8f"/><text x="610.1" y="309.8" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="11.3" text-anchor="middle" fill="#fff">!?</text><path d="M107.2 30h99.2l-74.4 360h-62z" fill="#fff" opacity=".28"/><path d="M237.4 30h31l-74.4 360h-31z" fill="#fff" opacity=".22"/><g transform="translate(36 330) rotate(-4)"><rect x="7" y="12" width="430" height="240" rx="16" fill="#2a1b52" opacity=".13"/><rect width="430" height="240" rx="16" fill="#fff"/><rect x="9" y="9" width="412" height="222" rx="12" fill="none" stroke="#ff8db0" stroke-width="18" stroke-dasharray="37.3 149.2" stroke-dashoffset="0"/><rect x="9" y="9" width="412" height="222" rx="12" fill="none" stroke="#e8493f" stroke-width="18" stroke-dasharray="37.3 149.2" stroke-dashoffset="-37.3"/><rect x="9" y="9" width="412" height="222" rx="12" fill="none" stroke="#8fd3f7" stroke-width="18" stroke-dasharray="37.3 149.2" stroke-dashoffset="-74.6"/><rect x="9" y="9" width="412" height="222" rx="12" fill="none" stroke="#d6337a" stroke-width="18" stroke-dasharray="37.3 149.2" stroke-dashoffset="-111.9"/><rect x="9" y="9" width="412" height="222" rx="12" fill="none" stroke="#ffd3df" stroke-width="18" stroke-dasharray="37.3 149.2" stroke-dashoffset="-149.2"/><rect x="18" y="18" width="394" height="204" rx="6" fill="#fff"/><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="108" text-anchor="middle" stroke-linejoin="round" transform="rotate(-4 137.2 142)"><text x="140.6" y="151.7" fill="#b1223a" stroke="#b1223a" stroke-width="5.4">a</text><text x="139.8" y="149.3" fill="#b1223a" stroke="#b1223a" stroke-width="5.4">a</text><text x="138.9" y="146.9" fill="#b1223a" stroke="#b1223a" stroke-width="5.4">a</text><text x="138.1" y="144.4" fill="#b1223a" stroke="#b1223a" stroke-width="5.4">a</text><text x="137.2" y="142" fill="#ef3e52" stroke="#ef3e52" stroke-width="5.4">a</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="108" text-anchor="middle" stroke-linejoin="round" transform="rotate(3 215 142)"><text x="218.4" y="151.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">n</text><text x="217.6" y="149.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">n</text><text x="216.7" y="146.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">n</text><text x="215.9" y="144.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">n</text><text x="215" y="142" fill="#35a8e8" stroke="#35a8e8" stroke-width="5.4">n</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="108" text-anchor="middle" stroke-linejoin="round" transform="rotate(-2 292.8 142)"><text x="296.2" y="151.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">t</text><text x="295.3" y="149.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">t</text><text x="294.5" y="146.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">t</text><text x="293.6" y="144.4" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.4">t</text><text x="292.8" y="142" fill="#35a8e8" stroke="#35a8e8" stroke-width="5.4">t</text></g><path d="M110 186q52 14 104 2t104 0" fill="none" stroke="#1b76b6" stroke-width="5" stroke-linecap="round"/><text x="215" y="214" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="30" text-anchor="middle" fill="#3a3550">my first word!</text></g><g transform="translate(520 432) rotate(-12)"><rect x="5" y="22" width="132" height="44" rx="18" fill="#2a1b52" opacity=".14"/><rect y="14" width="132" height="44" rx="18" fill="#2c2b38"/><path d="M18 0h96a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18h-96a18 18 0 0 1-18-18v-12a18 18 0 0 1 18-18z" fill="#e8364a"/><rect x="16" y="8" width="70" height="9" rx="4.5" fill="#fff" opacity=".35"/></g><g transform="translate(560 560) rotate(-62)"><rect x="4" y="6" width="176" height="26" rx="13" fill="#2a1b52" opacity=".12"/><rect width="176" height="26" rx="13" fill="#fbfbfd" stroke="#d6d8e2" stroke-width="2"/><rect x="118" y="-2" width="64" height="30" rx="13" fill="#2f6fd1"/><rect x="110" y="1" width="8" height="24" fill="#2f6fd1" opacity=".55"/><rect x="-6" y="7" width="12" height="12" rx="4" fill="#2f6fd1"/><rect x="24" y="8" width="60" height="10" rx="5" fill="#2f6fd1" opacity=".18"/></g><g transform="translate(608 566) rotate(-66)"><rect x="4" y="6" width="176" height="26" rx="13" fill="#2a1b52" opacity=".12"/><rect width="176" height="26" rx="13" fill="#fbfbfd" stroke="#d6d8e2" stroke-width="2"/><rect x="118" y="-2" width="64" height="30" rx="13" fill="#e8364a"/><rect x="110" y="1" width="8" height="24" fill="#e8364a" opacity=".55"/><rect x="-6" y="7" width="12" height="12" rx="4" fill="#e8364a"/><rect x="24" y="8" width="60" height="10" rx="5" fill="#e8364a" opacity=".18"/></g><g transform="translate(656 570) rotate(-70)"><rect x="4" y="6" width="176" height="26" rx="13" fill="#2a1b52" opacity=".12"/><rect width="176" height="26" rx="13" fill="#fbfbfd" stroke="#d6d8e2" stroke-width="2"/><rect x="118" y="-2" width="64" height="30" rx="13" fill="#2c2b38"/><rect x="110" y="1" width="8" height="24" fill="#2c2b38" opacity=".55"/><rect x="-6" y="7" width="12" height="12" rx="4" fill="#2c2b38"/><rect x="24" y="8" width="60" height="10" rx="5" fill="#2c2b38" opacity=".18"/></g><path d="M708 74l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#f4c243"/></symbol><symbol id="art-case" viewBox="0 0 760 600"><title>The clear storage case: 28 labelled compartments holding every letter from a to z, plus bonus punctuation</title><ellipse cx="380" cy="566" rx="330" ry="20" fill="#2a1b52" opacity=".08"/><rect x="48" y="64" width="680" height="480" rx="30.6" fill="#2a1b52" opacity=".10"/><rect x="40" y="50" width="680" height="480" rx="30.6" fill="#e3ecf5" stroke="#b7c8da" stroke-width="3"/><rect x="60.4" y="70.4" width="639.2" height="439.2" rx="19" fill="#f3f8fc"/><rect x="62.4" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="110.3" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ef3e52" opacity=".32">a</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="105" y="174.1" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">a</text><text x="104.4" y="172.5" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">a</text><text x="103.8" y="170.9" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">a</text><text x="103.2" y="169.2" fill="#ef3e52" stroke="#ef3e52" stroke-width="3.5">a</text></g><rect x="67.4" y="77.4" width="32.9" height="22" rx="4" fill="#e0384b"/><text x="83.8" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Aa</text><rect x="153.7" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="201.6" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">b</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="196.3" y="174.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">b</text><text x="195.7" y="172.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">b</text><text x="195.1" y="170.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">b</text><text x="194.6" y="169.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">b</text></g><rect x="158.7" y="77.4" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="175.2" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Bb</text><rect x="245" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="292.9" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">c</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="287.6" y="174.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">c</text><text x="287" y="172.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">c</text><text x="286.4" y="170.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">c</text><text x="285.9" y="169.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">c</text></g><rect x="250" y="77.4" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="266.5" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Cc</text><rect x="336.3" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="384.2" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">d</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="378.9" y="174.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">d</text><text x="378.3" y="172.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">d</text><text x="377.8" y="170.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">d</text><text x="377.2" y="169.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">d</text></g><rect x="341.3" y="77.4" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="357.8" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Dd</text><rect x="427.7" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="475.5" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ef3e52" opacity=".32">e</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="470.2" y="174.1" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">e</text><text x="469.7" y="172.5" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">e</text><text x="469.1" y="170.9" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">e</text><text x="468.5" y="169.2" fill="#ef3e52" stroke="#ef3e52" stroke-width="3.5">e</text></g><rect x="432.7" y="77.4" width="32.9" height="22" rx="4" fill="#e0384b"/><text x="449.1" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ee</text><rect x="519" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="566.8" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">f</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="561.5" y="174.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">f</text><text x="561" y="172.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">f</text><text x="560.4" y="170.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">f</text><text x="559.8" y="169.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">f</text></g><rect x="524" y="77.4" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="540.4" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ff</text><rect x="610.3" y="72.4" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="658.2" y="158" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">g</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="652.9" y="174.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">g</text><text x="652.3" y="172.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">g</text><text x="651.7" y="170.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">g</text><text x="651.1" y="169.2" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">g</text></g><rect x="615.3" y="77.4" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="631.7" y="93.9" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Gg</text><rect x="62.4" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="110.3" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">h</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="105" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">h</text><text x="104.4" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">h</text><text x="103.8" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">h</text><text x="103.2" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">h</text></g><rect x="67.4" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="83.8" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Hh</text><rect x="153.7" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="201.6" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ef3e52" opacity=".32">i</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="196.3" y="283.9" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">i</text><text x="195.7" y="282.3" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">i</text><text x="195.1" y="280.7" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">i</text><text x="194.6" y="279" fill="#ef3e52" stroke="#ef3e52" stroke-width="3.5">i</text></g><rect x="158.7" y="187.2" width="32.9" height="22" rx="4" fill="#e0384b"/><text x="175.2" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ii</text><rect x="245" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="292.9" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">j</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="287.6" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">j</text><text x="287" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">j</text><text x="286.4" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">j</text><text x="285.9" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">j</text></g><rect x="250" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="266.5" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Jj</text><rect x="336.3" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="384.2" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">k</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="378.9" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">k</text><text x="378.3" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">k</text><text x="377.8" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">k</text><text x="377.2" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">k</text></g><rect x="341.3" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="357.8" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Kk</text><rect x="427.7" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="475.5" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">l</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="470.2" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">l</text><text x="469.7" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">l</text><text x="469.1" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">l</text><text x="468.5" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">l</text></g><rect x="432.7" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="449.1" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ll</text><rect x="519" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="566.8" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">m</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="561.5" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">m</text><text x="561" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">m</text><text x="560.4" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">m</text><text x="559.8" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">m</text></g><rect x="524" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="540.4" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Mm</text><rect x="610.3" y="182.2" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="658.2" y="267.8" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">n</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="652.9" y="283.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">n</text><text x="652.3" y="282.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">n</text><text x="651.7" y="280.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">n</text><text x="651.1" y="279" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">n</text></g><rect x="615.3" y="187.2" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="631.7" y="203.7" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Nn</text><rect x="62.4" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="110.3" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ef3e52" opacity=".32">o</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="105" y="393.7" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">o</text><text x="104.4" y="392.1" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">o</text><text x="103.8" y="390.5" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">o</text><text x="103.2" y="388.8" fill="#ef3e52" stroke="#ef3e52" stroke-width="3.5">o</text></g><rect x="67.4" y="297" width="32.9" height="22" rx="4" fill="#e0384b"/><text x="83.8" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Oo</text><rect x="153.7" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="201.6" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">p</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="196.3" y="393.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">p</text><text x="195.7" y="392.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">p</text><text x="195.1" y="390.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">p</text><text x="194.6" y="388.8" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">p</text></g><rect x="158.7" y="297" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="175.2" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Pp</text><rect x="245" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="292.9" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">q</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="287.6" y="393.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">q</text><text x="287" y="392.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">q</text><text x="286.4" y="390.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">q</text><text x="285.9" y="388.8" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">q</text></g><rect x="250" y="297" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="266.5" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Qq</text><rect x="336.3" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="384.2" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">r</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="378.9" y="393.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">r</text><text x="378.3" y="392.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">r</text><text x="377.8" y="390.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">r</text><text x="377.2" y="388.8" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">r</text></g><rect x="341.3" y="297" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="357.8" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Rr</text><rect x="427.7" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="475.5" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">s</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="470.2" y="393.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">s</text><text x="469.7" y="392.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">s</text><text x="469.1" y="390.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">s</text><text x="468.5" y="388.8" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">s</text></g><rect x="432.7" y="297" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="449.1" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ss</text><rect x="519" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="566.8" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">t</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="561.5" y="393.7" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">t</text><text x="561" y="392.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">t</text><text x="560.4" y="390.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">t</text><text x="559.8" y="388.8" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">t</text></g><rect x="524" y="297" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="540.4" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Tt</text><rect x="610.3" y="292" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="658.2" y="377.6" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ef3e52" opacity=".32">u</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="652.9" y="393.7" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">u</text><text x="652.3" y="392.1" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">u</text><text x="651.7" y="390.5" fill="#b1223a" stroke="#b1223a" stroke-width="3.5">u</text><text x="651.1" y="388.8" fill="#ef3e52" stroke="#ef3e52" stroke-width="3.5">u</text></g><rect x="615.3" y="297" width="32.9" height="22" rx="4" fill="#e0384b"/><text x="631.7" y="313.5" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Uu</text><rect x="62.4" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="110.3" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">v</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="105" y="503.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">v</text><text x="104.4" y="501.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">v</text><text x="103.8" y="500.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">v</text><text x="103.2" y="498.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">v</text></g><rect x="67.4" y="406.8" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="83.8" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Vv</text><rect x="153.7" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="201.6" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">w</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="196.3" y="503.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">w</text><text x="195.7" y="501.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">w</text><text x="195.1" y="500.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">w</text><text x="194.6" y="498.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">w</text></g><rect x="158.7" y="406.8" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="175.2" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Ww</text><rect x="245" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="292.9" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">x</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="287.6" y="503.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">x</text><text x="287" y="501.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">x</text><text x="286.4" y="500.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">x</text><text x="285.9" y="498.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">x</text></g><rect x="250" y="406.8" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="266.5" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Xx</text><rect x="336.3" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="384.2" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">y</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="378.9" y="503.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">y</text><text x="378.3" y="501.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">y</text><text x="377.8" y="500.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">y</text><text x="377.2" y="498.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">y</text></g><rect x="341.3" y="406.8" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="357.8" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Yy</text><rect x="427.7" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="475.5" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#35a8e8" opacity=".32">z</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="470.2" y="503.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">z</text><text x="469.7" y="501.9" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">z</text><text x="469.1" y="500.3" fill="#1b76b6" stroke="#1b76b6" stroke-width="3.5">z</text><text x="468.5" y="498.6" fill="#35a8e8" stroke="#35a8e8" stroke-width="3.5">z</text></g><rect x="432.7" y="406.8" width="32.9" height="22" rx="4" fill="#2a7fd0"/><text x="449.1" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">Zz</text><rect x="519" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="566.8" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ffb3c8" opacity=".32">!</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="561.5" y="503.5" fill="#df7895" stroke="#df7895" stroke-width="3.5">!</text><text x="561" y="501.9" fill="#df7895" stroke="#df7895" stroke-width="3.5">!</text><text x="560.4" y="500.3" fill="#df7895" stroke="#df7895" stroke-width="3.5">!</text><text x="559.8" y="498.6" fill="#ffb3c8" stroke="#ffb3c8" stroke-width="3.5">!</text></g><rect x="524" y="406.8" width="32.9" height="22" rx="4" fill="#e06f8f"/><text x="540.4" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">!?</text><rect x="610.3" y="401.8" width="87.3" height="105.8" rx="7" fill="#fbfdff" stroke="#cfdcea" stroke-width="2.5"/><text x="658.2" y="487.4" font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" fill="#ffb3c8" opacity=".32">?</text><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="70.3" text-anchor="middle" stroke-linejoin="round"><text x="652.9" y="503.5" fill="#df7895" stroke="#df7895" stroke-width="3.5">?</text><text x="652.3" y="501.9" fill="#df7895" stroke="#df7895" stroke-width="3.5">?</text><text x="651.7" y="500.3" fill="#df7895" stroke="#df7895" stroke-width="3.5">?</text><text x="651.1" y="498.6" fill="#ffb3c8" stroke="#ffb3c8" stroke-width="3.5">?</text></g><rect x="615.3" y="406.8" width="32.9" height="22" rx="4" fill="#e06f8f"/><text x="631.7" y="423.3" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="15.4" text-anchor="middle" fill="#fff">!?</text><path d="M80.8 50h108.8l-81.6 480h-68z" fill="#fff" opacity=".28"/><path d="M223.6 50h34l-81.6 480h-34z" fill="#fff" opacity=".22"/><rect x="250" y="522" width="70" height="20" rx="7" fill="#c9d7e6"/><rect x="440" y="522" width="70" height="20" rx="7" fill="#c9d7e6"/></symbol><symbol id="art-board" viewBox="0 0 760 600"><title>The double-sided magnetic board: side A spells sun with a drawn sun, side B shows the vowels A E I O U</title><ellipse cx="380" cy="572" rx="320" ry="18" fill="#2a1b52" opacity=".08"/><g transform="translate(250 40) rotate(5)"><rect x="7" y="12" width="440" height="270" rx="16" fill="#2a1b52" opacity=".13"/><rect width="440" height="270" rx="16" fill="#fff"/><rect x="10.1" y="10.1" width="419.8" height="249.8" rx="12" fill="none" stroke="#ff8db0" stroke-width="20.2" stroke-dasharray="39.4 157.5" stroke-dashoffset="0"/><rect x="10.1" y="10.1" width="419.8" height="249.8" rx="12" fill="none" stroke="#e8493f" stroke-width="20.2" stroke-dasharray="39.4 157.5" stroke-dashoffset="-39.4"/><rect x="10.1" y="10.1" width="419.8" height="249.8" rx="12" fill="none" stroke="#8fd3f7" stroke-width="20.2" stroke-dasharray="39.4 157.5" stroke-dashoffset="-78.8"/><rect x="10.1" y="10.1" width="419.8" height="249.8" rx="12" fill="none" stroke="#d6337a" stroke-width="20.2" stroke-dasharray="39.4 157.5" stroke-dashoffset="-118.1"/><rect x="10.1" y="10.1" width="419.8" height="249.8" rx="12" fill="none" stroke="#ffd3df" stroke-width="20.2" stroke-dasharray="39.4 157.5" stroke-dashoffset="-157.5"/><rect x="20.2" y="20.2" width="399.5" height="229.5" rx="6" fill="#fff"/><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="60" text-anchor="middle" stroke-linejoin="round"><text x="215.9" y="125.4" fill="#b1223a" stroke="#b1223a" stroke-width="3">A</text><text x="215.4" y="124" fill="#b1223a" stroke="#b1223a" stroke-width="3">A</text><text x="214.9" y="122.7" fill="#b1223a" stroke="#b1223a" stroke-width="3">A</text><text x="214.5" y="121.3" fill="#b1223a" stroke="#b1223a" stroke-width="3">A</text><text x="214" y="120" fill="#ef3e52" stroke="#ef3e52" stroke-width="3">A</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="60" text-anchor="middle" stroke-linejoin="round"><text x="265.9" y="125.4" fill="#b1223a" stroke="#b1223a" stroke-width="3">E</text><text x="265.4" y="124" fill="#b1223a" stroke="#b1223a" stroke-width="3">E</text><text x="264.9" y="122.7" fill="#b1223a" stroke="#b1223a" stroke-width="3">E</text><text x="264.5" y="121.3" fill="#b1223a" stroke="#b1223a" stroke-width="3">E</text><text x="264" y="120" fill="#ef3e52" stroke="#ef3e52" stroke-width="3">E</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="60" text-anchor="middle" stroke-linejoin="round"><text x="315.9" y="125.4" fill="#b1223a" stroke="#b1223a" stroke-width="3">I</text><text x="315.4" y="124" fill="#b1223a" stroke="#b1223a" stroke-width="3">I</text><text x="314.9" y="122.7" fill="#b1223a" stroke="#b1223a" stroke-width="3">I</text><text x="314.5" y="121.3" fill="#b1223a" stroke="#b1223a" stroke-width="3">I</text><text x="314" y="120" fill="#ef3e52" stroke="#ef3e52" stroke-width="3">I</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="60" text-anchor="middle" stroke-linejoin="round"><text x="365.9" y="125.4" fill="#b1223a" stroke="#b1223a" stroke-width="3">O</text><text x="365.4" y="124" fill="#b1223a" stroke="#b1223a" stroke-width="3">O</text><text x="364.9" y="122.7" fill="#b1223a" stroke="#b1223a" stroke-width="3">O</text><text x="364.5" y="121.3" fill="#b1223a" stroke="#b1223a" stroke-width="3">O</text><text x="364" y="120" fill="#ef3e52" stroke="#ef3e52" stroke-width="3">O</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="60" text-anchor="middle" stroke-linejoin="round"><text x="415.9" y="125.4" fill="#b1223a" stroke="#b1223a" stroke-width="3">U</text><text x="415.4" y="124" fill="#b1223a" stroke="#b1223a" stroke-width="3">U</text><text x="414.9" y="122.7" fill="#b1223a" stroke="#b1223a" stroke-width="3">U</text><text x="414.5" y="121.3" fill="#b1223a" stroke="#b1223a" stroke-width="3">U</text><text x="414" y="120" fill="#ef3e52" stroke="#ef3e52" stroke-width="3">U</text></g></g><g transform="translate(50 220) rotate(-3)"><rect x="7" y="12" width="460" height="290" rx="16" fill="#2a1b52" opacity=".13"/><rect width="460" height="290" rx="16" fill="#fff"/><rect x="10.9" y="10.9" width="438.2" height="268.2" rx="12" fill="none" stroke="#ff8db0" stroke-width="21.8" stroke-dasharray="41.6 166.2" stroke-dashoffset="0"/><rect x="10.9" y="10.9" width="438.2" height="268.2" rx="12" fill="none" stroke="#e8493f" stroke-width="21.8" stroke-dasharray="41.6 166.2" stroke-dashoffset="-41.6"/><rect x="10.9" y="10.9" width="438.2" height="268.2" rx="12" fill="none" stroke="#8fd3f7" stroke-width="21.8" stroke-dasharray="41.6 166.2" stroke-dashoffset="-83.1"/><rect x="10.9" y="10.9" width="438.2" height="268.2" rx="12" fill="none" stroke="#d6337a" stroke-width="21.8" stroke-dasharray="41.6 166.2" stroke-dashoffset="-124.7"/><rect x="10.9" y="10.9" width="438.2" height="268.2" rx="12" fill="none" stroke="#ffd3df" stroke-width="21.8" stroke-dasharray="41.6 166.2" stroke-dashoffset="-166.2"/><rect x="21.8" y="21.8" width="416.5" height="246.5" rx="6" fill="#fff"/><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="112" text-anchor="middle" stroke-linejoin="round" transform="rotate(-4 79.4 150)"><text x="82.9" y="160.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">s</text><text x="82" y="157.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">s</text><text x="81.1" y="155" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">s</text><text x="80.2" y="152.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">s</text><text x="79.4" y="150" fill="#35a8e8" stroke="#35a8e8" stroke-width="5.6">s</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="112" text-anchor="middle" stroke-linejoin="round" transform="rotate(3 160 150)"><text x="163.5" y="160.1" fill="#b1223a" stroke="#b1223a" stroke-width="5.6">u</text><text x="162.6" y="157.6" fill="#b1223a" stroke="#b1223a" stroke-width="5.6">u</text><text x="161.8" y="155" fill="#b1223a" stroke="#b1223a" stroke-width="5.6">u</text><text x="160.9" y="152.5" fill="#b1223a" stroke="#b1223a" stroke-width="5.6">u</text><text x="160" y="150" fill="#ef3e52" stroke="#ef3e52" stroke-width="5.6">u</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="112" text-anchor="middle" stroke-linejoin="round" transform="rotate(-2 240.6 150)"><text x="244.2" y="160.1" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">n</text><text x="243.3" y="157.6" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">n</text><text x="242.4" y="155" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">n</text><text x="241.5" y="152.5" fill="#1b76b6" stroke="#1b76b6" stroke-width="5.6">n</text><text x="240.6" y="150" fill="#35a8e8" stroke="#35a8e8" stroke-width="5.6">n</text></g><g stroke="#f5a400" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="356" cy="112" r="34"/><path d="M356 58v-18M356 166v18M302 112h-18M410 112h18M318 74l-12-12M394 150l12 12M394 74l12-12M318 150l-12 12"/></g><text x="230" y="236" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="34" text-anchor="middle" fill="#3a3550">the sun is up!</text></g><g font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="20" text-anchor="middle"><rect x="560" y="22" width="96" height="40" rx="20" fill="#2f7f76"/><text x="608" y="49" fill="#fff">Side B</text><rect x="22" y="492" width="96" height="40" rx="20" fill="#613597"/><text x="70" y="519" fill="#fff">Side A</text></g><g transform="translate(560 470) rotate(-30)"><rect x="4" y="6" width="176" height="26" rx="13" fill="#2a1b52" opacity=".12"/><rect width="176" height="26" rx="13" fill="#fbfbfd" stroke="#d6d8e2" stroke-width="2"/><rect x="118" y="-2" width="64" height="30" rx="13" fill="#e8364a"/><rect x="110" y="1" width="8" height="24" fill="#e8364a" opacity=".55"/><rect x="-6" y="7" width="12" height="12" rx="4" fill="#e8364a"/><rect x="24" y="8" width="60" height="10" rx="5" fill="#e8364a" opacity=".18"/></g></symbol><symbol id="art-foam" viewBox="0 0 760 600"><title>Close-up of the soft foam letters g and a, about 1.2 inches tall, with a full magnet on the back</title><ellipse cx="380" cy="540" rx="300" ry="22" fill="#2a1b52" opacity=".08"/><g transform="translate(560 210) rotate(-12)"><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="190" text-anchor="middle" stroke-linejoin="round"><text x="10" y="16" fill="#1b76b6" stroke="#1b76b6" stroke-width="10" transform="scale(-1 1)">B</text><text x="0" y="0" fill="#3d3f4c" stroke="#3d3f4c" stroke-width="10" transform="scale(-1 1)">B</text><text x="0" y="0" fill="none" stroke="#5a5d6c" stroke-width="2" transform="scale(-1 1)" opacity=".7">B</text></g></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="300" text-anchor="middle" stroke-linejoin="round" transform="rotate(-6 220 400)"><text x="230.5" y="430" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="228.8" y="425" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="227" y="420" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="225.2" y="415" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="223.5" y="410" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="221.8" y="405" fill="#1b76b6" stroke="#1b76b6" stroke-width="15">g</text><text x="220" y="400" fill="#35a8e8" stroke="#35a8e8" stroke-width="15">g</text></g><g font-family="Fredoka, 'Arial Rounded MT Bold', Nunito, Arial, sans-serif" font-weight="600" font-size="220" text-anchor="middle" stroke-linejoin="round" transform="rotate(8 470 470)"><text x="478.4" y="494" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="477" y="490" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="475.6" y="486" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="474.2" y="482" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="472.8" y="478" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="471.4" y="474" fill="#b1223a" stroke="#b1223a" stroke-width="11">a</text><text x="470" y="470" fill="#ef3e52" stroke="#ef3e52" stroke-width="11">a</text></g><path d="M82 214v230" stroke="#613597" stroke-width="4" stroke-linecap="round"/><path d="M70 214h24M70 444h24" stroke="#613597" stroke-width="4" stroke-linecap="round"/><text x="96" y="500" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="32" text-anchor="middle" fill="#613597">about 1.2 in</text><text x="616" y="380" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="32" text-anchor="middle" fill="#3a3550">magnet on</text><text x="616" y="412" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="32" text-anchor="middle" fill="#3a3550">the back</text><path d="M630 342q-10-40 -30-62" fill="none" stroke="#3a3550" stroke-width="4" stroke-linecap="round"/><path d="M596 292l2-16 14 8" fill="none" stroke="#3a3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="110" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="34" text-anchor="middle" fill="#3a3550">soft, squishy</text><text x="150" y="144" font-family="Caveat, 'Comic Sans MS', cursive" font-weight="700" font-size="34" text-anchor="middle" fill="#3a3550">EVA foam</text><path d="M170 160q20 30 30 60" fill="none" stroke="#3a3550" stroke-width="4" stroke-linecap="round"/><path d="M188 212l12 10 6-16" fill="none" stroke="#3a3550" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 120l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#f4c243"/><circle cx="700" cy="520" r="10" fill="#ff8db0"/></symbol></svg>
+
+<div class="announce" id="announce">Our first kit is here. <a class="more" href="kit.html">Explore the Magnetic Alphabet Learning Kit</a><button type="button" aria-label="Dismiss announcement" id="announceClose">×</button></div>
+
+<header class="gn" id="gn">
+  <nav class="gn-in" aria-label="Main">
+    <a class="gn-logo" href="index.html" aria-label="Tinkors home"><img src="data:image/webp;base64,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" alt="Tinkors" width="320" height="78"></a>
+    <ul class="gn-list" id="gnList">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="kit.html">Shop</a></li>
+      <li><a href="https://www.tinkors.com/play">Play</a></li>
+      <li><a href="about.html">About us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="gn-menu" id="gnMenu" type="button" aria-expanded="false" aria-controls="gnList" aria-label="Open menu"><span></span></button>
+  </nav>
+</header>
+
+<nav class="ln" id="ln" aria-label="Magnetic Alphabet Kit">
+  <div class="ln-in">
+    <a class="ln-title" href="#hero">Magnetic Alphabet Kit</a>
+    <ul class="ln-links">
+      <li><a href="#inside">Why families love it</a></li>
+      <li><a href="#closer">A closer look</a></li>
+      <li><a href="#box">In the box</a></li>
+      <li><a href="#crew">The crew</a></li>
+      <li><a href="#ideas">Play ideas</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+    <a class="gn-buy" href="#get">Get the kit</a>
+  </div>
+</nav>
+
+<main id="main">
+<!-- ===== HERO: PICK A PLAY BUDDY ===== -->
+<section class="hero" id="hero" aria-labelledby="kit-title">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Our first kit</span>
+      <h1 id="kit-title">Magnetic Alphabet Kit</h1>
+      <p class="lede">234 soft foam letters, a double-sided magnetic board and a case with a spot for every letter. Everything a little reader needs to sound out, swap and spell their first words.</p>
+      <div class="facts"><span>Ages 4+</span><span>234 letters</span><span>Red vowels · blue consonants</span></div>
+      <div class="btns">
+        <a class="btn" href="kit.html">Explore the kit</a>
+        <a class="link more" href="#get">Get the kit</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="kit" id="heroKit"><svg viewBox="0 0 760 600" role="img" aria-label="The Tinkors magnetic alphabet kit: a clear storage case of red vowel and blue consonant foam letters, a magnetic board, an eraser and three markers"><use href="#art-kit"/></svg></div>
+      <img class="buddy" id="buddyImg" src="assets/tiko.webp" alt="Tiko the Inventor, a little robot waving a wrench" width="541" height="900">
+    </div>
+  </div>
+  <div class="wrap switch-row">
+    <div class="switcher" role="group" aria-label="Pick a play buddy">
+      <button class="paddle" id="prevBuddy" type="button" aria-label="Previous play buddy"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></button>
+      <div class="name-pill"><b id="buddyName">Tiko</b><small id="buddyRole">The Inventor</small></div>
+      <button class="paddle" id="nextBuddy" type="button" aria-label="Next play buddy"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 1.5 7.5 8l-6 6.5"/></svg></button>
+    </div>
+    <p class="buddy-line" id="buddyLine" aria-live="polite">“What if we built it?” Tiko turns ordinary things into extraordinary inventions, and never gives up when one falls apart.</p>
+    <div class="dots-row"><div class="dots" id="buddyDots"></div><button class="auto-btn" id="buddyAuto" type="button" aria-pressed="false" aria-label="Pause the play buddy slideshow"></button></div>
+  </div>
+  <nav class="chips" aria-label="On this page">
+    <a href="#inside">Why families love it</a><a href="#closer">A closer look</a><a href="#box">In the box</a><a href="#crew">The crew</a><a href="#ideas">Play ideas</a><a href="#faq">Questions</a>
+  </nav>
+</section>
+
+<!-- ===== FEATURE STORY ===== -->
+<section class="sec story" id="inside" aria-labelledby="inside-title">
+  <div class="wrap">
+    <div class="sh-row"><h2 class="sh" id="inside-title">Small hands, big wins. <span>Four reasons grown-ups love it as much as kids do.</span></h2></div>
+    <div class="story-grid" id="storyGrid">
+      <div class="center"><div class="foam" id="foam" aria-hidden="true"><span>c</span><span class="v">a</span><span>t</span></div><img src="assets/moki.webp" alt="Moki the Explorer with foam letters spelling cat" width="724" height="900" loading="lazy"></div>
+      <article class="card fcard" style="--from:-1"><h3>Colour-coded sounds</h3><p>Vowels are red and consonants are blue, so children can see how every word is built.</p><div class="ico" aria-hidden="true"><svg width="150" height="70" viewBox="0 0 150 70"><text x="12" y="58" font-family="Fredoka,Arial" font-weight="600" font-size="62" fill="#35a8e8">b</text><text x="58" y="58" font-family="Fredoka,Arial" font-weight="600" font-size="62" fill="#ef3e52">u</text><text x="104" y="58" font-family="Fredoka,Arial" font-weight="600" font-size="62" fill="#35a8e8">s</text></svg></div></article>
+      <article class="card fcard" style="--from:1"><h3>Soft &amp; magnetic</h3><p>Squishy, washable EVA foam with a full magnet on the back. Sticks to the board or the fridge.</p><div class="ico" aria-hidden="true"><svg width="90" height="80" viewBox="0 0 90 80"><path d="M12 8h22v34a11 11 0 0 0 22 0V8h22v34a33 33 0 0 1-66 0z" fill="#d64952"/><rect x="12" y="8" width="22" height="14" fill="#c9cbd6"/><rect x="56" y="8" width="22" height="14" fill="#c9cbd6"/></svg></div></article>
+      <article class="card fcard" style="--from:-1"><h3>Write &amp; wipe, both sides</h3><p>A double-sided 11.3 × 7.9 in magnetic board, plus three markers and an eraser.</p><div class="ico" aria-hidden="true"><svg width="120" height="80" viewBox="0 0 120 80"><rect x="6" y="8" width="96" height="64" rx="8" fill="#fff" stroke="#4592df" stroke-width="6"/><path d="M20 50q12-18 24 0t24 0" fill="none" stroke="#4da99e" stroke-width="5" stroke-linecap="round"/><rect x="84" y="2" width="12" height="56" rx="6" fill="#ea772f" transform="rotate(30 90 30)"/></svg></div></article>
+      <article class="card fcard" style="--from:1"><h3>A home for every letter</h3><p>A clear case with 28 labelled compartments turns tidy-up into a sorting game.</p><div class="ico" aria-hidden="true"><svg width="120" height="80" viewBox="0 0 120 80"><rect x="4" y="6" width="112" height="68" rx="10" fill="#e3ecf5" stroke="#b7c8da" stroke-width="3"/><g fill="#fbfdff" stroke="#cfdcea" stroke-width="2"><rect x="12" y="14" width="22" height="24" rx="4"/><rect x="38" y="14" width="22" height="24" rx="4"/><rect x="64" y="14" width="22" height="24" rx="4"/><rect x="90" y="14" width="18" height="24" rx="4"/><rect x="12" y="42" width="22" height="24" rx="4"/><rect x="38" y="42" width="22" height="24" rx="4"/><rect x="64" y="42" width="22" height="24" rx="4"/><rect x="90" y="42" width="18" height="24" rx="4"/></g><g font-family="Fredoka,Arial" font-weight="600" font-size="18" text-anchor="middle"><text x="23" y="34" fill="#ef3e52">a</text><text x="49" y="34" fill="#35a8e8">b</text><text x="75" y="34" fill="#35a8e8">c</text><text x="23" y="62" fill="#35a8e8">h</text><text x="49" y="62" fill="#ef3e52">i</text><text x="75" y="62" fill="#35a8e8">j</text></g></svg></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATEMENT ===== -->
+<section class="sec arch" aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="card arch-card" data-reveal>
+      <div>
+        <h2 id="arch-title">Play with purpose.</h2>
+        <p>At Tinkors, we believe little minds are capable of big things. We create playful learning experiences that spark curiosity, encourage creativity and turn everyday play into extraordinary discoveries.</p>
+        <a class="link more" href="about.html">About Tinkors</a>
+      </div>
+      <div class="case"><svg viewBox="0 0 760 600" role="img" aria-label="The clear storage case: 28 labelled compartments holding every letter from a to z"><use href="#art-case"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DUO ===== -->
+<section class="sec duo" id="closer" aria-labelledby="closer-title">
+  <div class="wrap">
+    <div class="sh-row"><h2 class="sh" id="closer-title">A closer look. <span>Made for little hands.</span></h2></div>
+    <div class="duo-grid">
+      <figure class="card">
+        <figcaption>Two sides. Twice the play.<small>Spell on one side, draw on the other, then wipe and start again.</small></figcaption>
+        <svg viewBox="0 0 760 600" role="img" aria-label="The double-sided magnetic board"><use href="#art-board"/></svg>
+      </figure>
+      <figure class="card">
+        <figcaption>Soft, squishy, sturdy.<small>About 1.2 in tall, washable, and made for little hands.</small></figcaption>
+        <svg viewBox="0 0 760 600" role="img" aria-label="Close-up of the soft foam letters g and a"><use href="#art-foam"/></svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT'S IN THE BOX ===== -->
+<section class="sec box" id="box" aria-labelledby="box-title">
+  <div class="wrap">
+    <div class="sh-row">
+      <h2 class="sh" id="box-title">What’s in the box. <span>Everything a little reader needs.</span></h2>
+      <a class="link more" href="kit.html#in-the-box">See the full kit</a>
+    </div>
+    <ul class="card box-grid">
+      <li><span class="num" style="--n:#4592df">182</span><b>lowercase letters</b><small>7 full alphabets</small></li>
+      <li><span class="num" style="--n:#613597">52</span><b>uppercase letters</b><small>2 full alphabets</small></li>
+      <li><span class="num" style="--n:#d64952">!?</span><b>bonus punctuation</b><small>for first sentences</small></li>
+      <li><span class="num" style="--n:#2f8f84">1</span><b>magnetic board</b><small>double-sided, 11.3 × 7.9 in</small></li>
+      <li><span class="num" style="--n:#ea772f">3+1</span><b>markers &amp; eraser</b><small>blue, red and black</small></li>
+      <li><span class="num" style="--n:#4592df">1</span><b>clear storage case</b><small>28 labelled compartments</small></li>
+    </ul>
+    <p class="fine">Contains small parts and magnets. Not for children under 3. Adult supervision recommended for younger siblings.</p>
+  </div>
+</section>
+
+<!-- ===== CREW SHELF ===== -->
+<section class="sec crew" id="crew" aria-labelledby="crew-title">
+  <div class="wrap">
+    <div class="sh-row">
+      <h2 class="sh" id="crew-title">Meet the Tinkors crew. <span>Curious, playful, a little bit silly. The friends who cheer every first word.</span></h2>
+      <div class="paddles"><button class="paddle" type="button" id="crewPrev" aria-label="Scroll crew left"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg></button><button class="paddle" type="button" id="crewNext" aria-label="Scroll crew right"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.5 1.5 7.5 8l-6 6.5"/></svg></button></div>
+    </div>
+  </div>
+  <div class="shelf" id="track" tabindex="0" aria-label="The Tinkors crew">
+    <article class="card lift mate" style="--c:#f4c243"><div class="pic"><img src="assets/tiko.webp" alt="Tiko, a friendly robot with goggles, a wrench and a tool belt" loading="lazy" width="541" height="900"></div><div class="body"><span class="role">The Inventor</span><h3>Tiko</h3><p>Building and problem-solving. “What if we built it?”</p><div class="foot"><button class="textlink" type="button" data-pick="0">Meet Tiko</button><a class="btn small" href="https://www.tinkors.com/tikos-workshop" aria-label="Play Tiko’s Workshop on Tinkors Play">Play with Tiko</a></div></div></article>
+    <article class="card lift mate" style="--c:#4da99e"><div class="pic"><img src="assets/moki.webp" alt="Moki, a fox in a green scarf sitting on a letter A block" loading="lazy" width="724" height="900"></div><div class="body"><span class="role">The Explorer</span><h3>Moki</h3><p>Language and discovery. “Let’s find out!”</p><div class="foot"><button class="textlink" type="button" data-pick="1">Meet Moki</button><a class="btn small" href="https://www.tinkors.com/mokis-forest" aria-label="Play Moki’s Forest on Tinkors Play">Play with Moki</a></div></div></article>
+    <article class="card lift mate" style="--c:#4592df"><div class="pic"><img src="assets/pip.webp" alt="Pip, a cheerful yellow star jumping with joy" loading="lazy" width="590" height="900"></div><div class="body"><span class="role">The Dreamer</span><h3>Pip</h3><p>Creativity and imagination. “Imagine if!”</p><div class="foot"><button class="textlink" type="button" data-pick="2">Meet Pip</button><a class="btn small" href="https://www.tinkors.com/pips-studio" aria-label="Play Pip’s Studio on Tinkors Play">Play with Pip</a></div></div></article>
+    <article class="card lift mate" style="--c:#613597"><div class="pic"><img src="assets/nubi.webp" alt="Nubi, a soft cloud in a cap building with puzzle pieces and blocks" loading="lazy" width="727" height="900"></div><div class="body"><span class="role">The Thinker</span><h3>Nubi</h3><p>Logic and kindness. “One piece at a time.”</p><div class="foot"><button class="textlink" type="button" data-pick="3">Meet Nubi</button><a class="btn small" href="https://www.tinkors.com/nubis-world" aria-label="Play Nubi’s World on Tinkors Play">Play with Nubi</a></div></div></article>
+  </div>
+</section>
+
+<!-- ===== GET THE KIT ===== -->
+<section class="sec get" id="get" aria-labelledby="get-title">
+  <div class="wrap">
+    <div class="get-card">
+      <div class="buy" data-reveal>
+        <span class="sticker">234 letters inside!</span>
+        <h2 class="big-words" id="get-title"><span>Spell it</span><span>every</span><span>day?</span></h2>
+        <p>One kit, endless first words. At the kitchen table, on the fridge or in the classroom.</p>
+        <div class="btns">
+          <!-- Replace with the live checkout / product link before launch. -->
+          <a class="btn" href="mailto:hello@tinkors.com?subject=Magnetic%20Alphabet%20Learning%20Kit">Get the kit</a>
+          <a class="link more" href="kit.html">Explore the kit</a>
+        </div>
+        <small>182 lowercase · 52 uppercase · bonus ! and ? · double-sided board · 3 markers + eraser · labelled storage case<br>Contains small parts and magnets. Not suitable for children under 3.</small>
+      </div>
+      <div class="flyer" id="flyer" aria-hidden="true"><img src="assets/pip.webp" alt="" width="590" height="900" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLAY IDEAS ===== -->
+<section class="sec ideas" id="ideas" aria-labelledby="ideas-title">
+  <div class="wrap">
+    <div class="sh-row">
+      <h2 class="sh" id="ideas-title">Play ideas. <span>A dose of play for every day.</span></h2>
+      <a class="link more" href="kit.html#playground">Try spelling online</a>
+    </div>
+    <div class="icards">
+      <article class="card lift icard"><div class="pic" style="background:#dcf1ee"><svg width="160" height="70" viewBox="0 0 160 70" aria-hidden="true"><g font-family="Fredoka,Arial" font-weight="600" font-size="60" text-anchor="middle"><text x="34" y="56" fill="#35a8e8">c</text><text x="80" y="56" fill="#ef3e52">a</text><text x="126" y="56" fill="#35a8e8">t</text></g></svg></div><h3>Sound it out</h3><p>Say each sound, find its letter, then blend them into a word.</p></article>
+      <article class="card lift icard"><div class="pic" style="background:#fde2d0"><svg width="200" height="70" viewBox="0 0 200 70" aria-hidden="true"><g font-family="Fredoka,Arial" font-weight="600" font-size="40" text-anchor="middle"><text x="16" y="50" fill="#35a8e8" opacity=".4">c</text><text x="40" y="50" fill="#ef3e52" opacity=".4">a</text><text x="62" y="50" fill="#35a8e8" opacity=".4">t</text><text x="100" y="47" fill="#221c35" font-size="28">→</text><text x="138" y="50" fill="#35a8e8">h</text><text x="162" y="50" fill="#ef3e52">a</text><text x="184" y="50" fill="#35a8e8">t</text></g></svg></div><h3>Change one letter</h3><p>Swap the c for an h and discover a whole new word.</p></article>
+      <article class="card lift icard"><div class="pic" style="background:#ece4f7"><svg width="100" height="110" viewBox="0 0 100 110" aria-hidden="true"><rect x="12" y="4" width="76" height="102" rx="12" fill="#dcf1ee" stroke="#221c35" stroke-width="4"/><line x1="12" y1="40" x2="88" y2="40" stroke="#221c35" stroke-width="4"/><g font-family="Fredoka,Arial" font-weight="600" font-size="26"><text x="22" y="32" fill="#35a8e8">h</text><text x="40" y="32" fill="#ef3e52">i</text><text x="24" y="74" fill="#35a8e8">m</text><text x="48" y="74" fill="#ef3e52">o</text><text x="64" y="74" fill="#35a8e8">m</text></g></svg></div><h3>Fridge notes</h3><p>Leave a little message on the fridge and see who replies.</p></article>
+      <article class="card lift icard"><div class="pic" style="background:#fdf0c9"><svg width="110" height="100" viewBox="0 0 110 100" aria-hidden="true"><circle cx="46" cy="44" r="30" fill="#fff" stroke="#221c35" stroke-width="8"/><text x="46" y="58" text-anchor="middle" font-family="Fredoka,Arial" font-weight="600" font-size="38" fill="#ef3e52">a</text><rect x="70" y="64" width="14" height="36" rx="7" transform="rotate(-42 77 82)" fill="#ea772f"/></svg></div><h3>Letter hunt</h3><p>Pick a letter and find three things around the house that start with it.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUESTIONS ===== -->
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sh-row">
+      <h2 class="sh" id="faq-title">Questions? <span>Here are the ones parents and teachers ask most.</span></h2>
+      <a class="link more" href="mailto:hello@tinkors.com">Ask us anything</a>
+    </div>
+    <div class="card faq-list">
+      <details><summary>What age is the kit for?</summary><p>Ages 4 and up. The kit contains small parts and magnets, so it is not for children under 3, and we recommend adult supervision when younger siblings are around.</p></details>
+      <details><summary>How many letters are in the kit?</summary><p>234 in total: 182 lowercase letters (seven full alphabets), 52 uppercase letters (two full alphabets), plus bonus ! and ? pieces for first sentences.</p></details>
+      <details><summary>Why are some letters red and some blue?</summary><p>Vowels are red and consonants are blue, so children can see how every word is built.</p></details>
+      <details><summary>What do the letters stick to?</summary><p>Each letter is soft EVA foam with a full magnet on the back. They stick to the board in the kit, and to the fridge or the dishwasher.</p></details>
+      <details><summary>Can the letters and board be cleaned?</summary><p>Yes. The foam letters are washable, and both sides of the board are write-and-wipe. The kit includes three markers and an eraser.</p></details>
+      <details><summary>How big are the letters and the board?</summary><p>The letters are about 1.2 in tall, sized for little hands. The double-sided magnetic board is 11.3 × 7.9 in.</p></details>
+      <details><summary>How does everything get tidied away?</summary><p>A clear storage case with 28 labelled compartments has a spot for every letter, which turns tidy-up into a sorting game.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== JUMP GAME ===== -->
+<section class="sec foot" id="game" aria-labelledby="game-title">
+  <div class="wrap">
+    <div class="sh-row"><h2 class="sh" id="game-title">Take a play break. <span>Help Pip jump the letters.</span></h2></div>
+    <div class="card game">
+      <canvas id="gameCanvas" tabindex="0" aria-label="Jump game: Pip jumps over foam letters. Press Space or tap to jump." aria-describedby="gameNote"></canvas>
+      <div class="hud" aria-hidden="true"><span>Letters jumped: <b id="score">0</b></span><span class="letters" id="collected"></span></div>
+      <button class="start" id="startGame" type="button">Help Pip jump the letters</button>
+    </div>
+    <p class="game-note" id="gameNote" aria-live="polite">Press Space or tap the game to jump.</p>
+  </div>
+</section>
+
+<footer class="gf" id="contact">
+  <div class="wrap">
+    <div class="card hello">
+      <a class="crew-row" href="#crew" aria-label="Meet the Tinkors crew: Tiko, Moki, Pip and Nubi"><img src="assets/tiko.webp" alt="" width="541" height="900" loading="lazy"><img src="assets/moki.webp" alt="" width="724" height="900" loading="lazy"><img src="assets/pip.webp" alt="" width="590" height="900" loading="lazy"><img src="assets/nubi.webp" alt="" width="727" height="900" loading="lazy"></a>
+      <div><h2>Let’s play!</h2><p>Have a question about Tinkors or our first kit? Parents, teachers and curious minds are always welcome. We’d love to hear from you.</p></div>
+      <div><a class="btn" href="mailto:hello@tinkors.com">Say hello</a></div>
+    </div>
+    <nav class="dir" aria-label="Footer">
+      <div><h2>Play</h2><ul>
+        <li><a href="index.html">Home</a></li><li><a href="kit.html">Explore the kit</a></li><li><a href="#get">Get the kit</a></li><li><a href="kit.html#playground">Spell online</a></li><li><a href="https://www.tinkors.com/play">Wonderwood games</a></li></ul></div>
+      <div><h2>Company</h2><ul>
+        <li><a href="about.html">About us</a></li><li><a href="about.html#story">Our story</a></li><li><a href="about.html#drivers">Mission</a></li><li><a href="about.html#make">What we make</a></li></ul></div>
+      <div><h2>Say hi</h2><ul>
+        <li><a href="mailto:hello@tinkors.com">hello@tinkors.com</a></li><li>tinkors.com</li></ul></div>
+    </nav>
+    <div class="legal"><span>© 2026 Tinkors. Play with purpose.</span><span>Little minds. Big ideas.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} } };
+
+  /* announcement */
+  const ann = document.getElementById('announce');
+  if (store.get('tk-announce') === 'off') ann.hidden = true;
+  document.getElementById('announceClose').addEventListener('click', () => { ann.hidden = true; store.set('tk-announce', 'off'); });
+
+  /* nav: mobile menu */
+  const gn = document.getElementById('gn'), menu = document.getElementById('gnMenu'), list = document.getElementById('gnList');
+  const setMenu = open => { if (open) gn.scrollIntoView({ block: 'start' }); gn.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); document.body.style.overflow = open ? 'hidden' : ''; };
+  menu.addEventListener('click', () => setMenu(!gn.classList.contains('open')));
+  list.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && gn.classList.contains('open')) { setMenu(false); menu.focus(); } });
+  matchMedia('(min-width: 834px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* local nav: highlight the section in view */
+  const lnLinks = [...document.querySelectorAll('.ln-links a')];
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) lnLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+    lnLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+  }
+
+  /* reveal */
+  const rev = document.querySelectorAll('[data-reveal], .fcard');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    rev.forEach(el => io.observe(el));
+  } else rev.forEach(el => el.classList.add('in'));
+
+  /* play buddies */
+  const BUDDIES = [
+    { id:'tiko', name:'Tiko', role:'The Inventor', bg:'#f4c243', accent:'#4da99e', alt:'Tiko the Inventor, a little robot waving a wrench', w:541, h:900,
+      line:'“What if we built it?” Tiko turns ordinary things into extraordinary inventions, and never gives up when one falls apart.' },
+    { id:'moki', name:'Moki', role:'The Explorer', bg:'#4da99e', accent:'#fdf0c9', alt:'Moki the Explorer, a fox sitting on a letter A block', w:724, h:900,
+      line:'“Let’s find out!” Moki found a mysterious alphabet block and discovered that words unlock a whole new world.' },
+    { id:'pip', name:'Pip', role:'The Dreamer', bg:'#4592df', accent:'#f4c243', alt:'Pip the Dreamer, a star jumping for joy', w:590, h:900,
+      line:'“Imagine if!” Pip fell from the night sky as a spark of imagination and turns blank pages into colourful worlds.' },
+    { id:'nubi', name:'Nubi', role:'The Thinker', bg:'#613597', accent:'#5cc8c4', alt:'Nubi the Thinker, a cloud building with puzzle pieces', w:727, h:900,
+      line:'“One piece at a time.” Nubi reminds everyone it’s okay to slow down, ask for help and learn at your own pace.' }
+  ];
+  const root = document.documentElement, img = document.getElementById('buddyImg');
+  const nameEl = document.getElementById('buddyName'), roleEl = document.getElementById('buddyRole'), lineEl = document.getElementById('buddyLine');
+  const dotsEl = document.getElementById('buddyDots');
+  BUDDIES.forEach((b, i) => {
+    const pre = new Image(); pre.src = `assets/${b.id}.webp`;
+    const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `Show ${b.name} ${b.role.toLowerCase()}`);
+    d.addEventListener('click', () => { setBuddy(i); schedule(); }); dotsEl.appendChild(d);
+  });
+  const dots = [...dotsEl.children];
+  let cur = 0;
+  function setBuddy(i, animate = true){
+    cur = (i + BUDDIES.length) % BUDDIES.length;
+    const b = BUDDIES[cur];
+    root.style.setProperty('--bg', b.bg); root.style.setProperty('--accent', b.accent);
+    img.src = `assets/${b.id}.webp`; img.alt = b.alt; img.width = b.w; img.height = b.h;
+    nameEl.textContent = b.name; roleEl.textContent = b.role; lineEl.textContent = b.line;
+    dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-current', k === cur); });
+    if (animate && !reduce) { img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); }
+  }
+  document.getElementById('prevBuddy').addEventListener('click', () => setBuddy(cur - 1));
+  document.getElementById('nextBuddy').addEventListener('click', () => setBuddy(cur + 1));
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+    setBuddy(+b.dataset.pick);
+    document.getElementById('hero').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    document.getElementById('nextBuddy').focus({ preventScroll: true });
+  }));
+
+  /* auto-play the play buddies */
+  const autoBtn = document.getElementById('buddyAuto'), heroEl = document.getElementById('hero');
+  const AUTO_DELAY = 6000;
+  let playing = !reduce, autoTimer = null, hovering = false, kbFocus = false, onScreen = true;
+  const canRun = () => playing && !hovering && !kbFocus && onScreen && !document.hidden;
+  function schedule(){ clearTimeout(autoTimer); autoTimer = null; if (canRun()) autoTimer = setTimeout(() => { setBuddy(cur + 1); schedule(); }, AUTO_DELAY); }
+  function syncAuto(){
+    autoBtn.innerHTML = playing ? '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg>' : '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4A.8.8 0 0 0 3 1.6z" fill="currentColor"/></svg>';
+    autoBtn.setAttribute('aria-pressed', String(!playing));
+    autoBtn.setAttribute('aria-label', playing ? 'Pause the play buddy slideshow' : 'Play the play buddy slideshow');
+    lineEl.setAttribute('aria-live', playing ? 'off' : 'polite');
+  }
+  autoBtn.addEventListener('click', () => { playing = !playing; syncAuto(); schedule(); });
+  ['.stage', '.switcher'].forEach(sel => { const el = heroEl.querySelector(sel); if (!el) return;
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; schedule(); } }); });
+  const sw = heroEl.querySelector('.switcher');
+  sw.addEventListener('focusin', e => { kbFocus = e.target.matches(':focus-visible'); schedule(); });
+  sw.addEventListener('focusout', () => { kbFocus = false; schedule(); });
+  ['prevBuddy', 'nextBuddy'].forEach(id => document.getElementById(id).addEventListener('click', schedule));
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', schedule));
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(heroEl);
+  setBuddy(0, false); syncAuto(); schedule();
+
+  /* crew shelf arrows */
+  const track = document.getElementById('track');
+  const step = dir => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
+  document.getElementById('crewPrev').addEventListener('click', () => step(-1));
+  document.getElementById('crewNext').addEventListener('click', () => step(1));
+
+  /* scroll-linked motion (gentle) */
+  const heroKit = document.getElementById('heroKit'), storyGrid = document.getElementById('storyGrid'), centerArt = document.getElementById('foam');
+  const flyer = document.getElementById('flyer'), getSec = document.getElementById('get');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const vh = innerHeight;
+    heroKit.style.setProperty('--tilt', (clamp(scrollY / vh) * -6).toFixed(2) + 'deg');
+    const s = storyGrid.getBoundingClientRect();
+    centerArt.style.setProperty('--spin', ((clamp((vh - s.top) / (vh + s.height)) - .5) * 8).toFixed(2) + 'deg');
+    const g = getSec.getBoundingClientRect();
+    flyer.style.setProperty('--fly', ((clamp((vh - g.top) / (vh + g.height)) - .5) * 120).toFixed(1));
+  }
+  if (!reduce) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener('resize', frame);
+    frame();
+  }
+
+  /* ---------- jump game ---------- */
+  const cv = document.getElementById('gameCanvas'), ctx = cv.getContext('2d');
+  const startBtn = document.getElementById('startGame'), scoreEl = document.getElementById('score'), collEl = document.getElementById('collected'), note = document.getElementById('gameNote');
+  const pipImg = new Image(); pipImg.src = 'assets/pip.webp';
+  const LET = 'abcdefghijklmnopqrstuvwxyz', VOW = 'aeiou';
+  let W = 0, H = 0, dpr = 1, running = false, paused = false, last = 0, raf = 0;
+  let pip, obs, spawnIn, speed, score, collected, clouds;
+  function size(){
+    dpr = Math.min(2, devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!running) draw();
+  }
+  function reset(){
+    pip = { x: Math.max(60, W * .12), y: 0, vy: 0, h: 78 };
+    obs = []; spawnIn = 1.1; speed = 330; score = 0; collected = '';
+    clouds = [{ x: W * .2, y: 60, s: 1 }, { x: W * .65, y: 44, s: .7 }, { x: W * .9, y: 80, s: .85 }];
+    scoreEl.textContent = '0'; collEl.textContent = '';
+  }
+  const ground = () => H - 46;
+  function jump(){ if (pip.y === 0) pip.vy = 760; }
+  function resume(){
+    paused = false; running = true; startBtn.hidden = true; note.textContent = 'Press Space or tap the game to jump.';
+    cv.focus({ preventScroll: true }); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function pause(){
+    running = false; paused = true; cancelAnimationFrame(raf);
+    startBtn.hidden = false; startBtn.textContent = 'Paused. Tap to keep going';
+  }
+  function start(){
+    if (paused) return resume();
+    reset(); running = true; startBtn.hidden = true; note.textContent = 'Press Space or tap the game to jump.';
+    cv.focus({ preventScroll: true }); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function stop(){
+    running = false; paused = false; cancelAnimationFrame(raf);
+    startBtn.hidden = false; startBtn.textContent = 'Play again';
+    note.textContent = `Oops! You jumped ${score} letter${score === 1 ? '' : 's'}${collected ? ': ' + collected.split('').join(' ') : ''}. Play again?`;
+  }
+  function loop(now){
+    const dt = Math.max(0, Math.min(.033, (now - last) / 1000)); last = now;
+    speed += dt * 9;
+    pip.vy -= 2200 * dt; pip.y = Math.max(0, pip.y + pip.vy * dt); if (pip.y === 0) pip.vy = Math.max(0, pip.vy);
+    spawnIn -= dt;
+    if (spawnIn <= 0) {
+      const ch = LET[Math.floor(Math.random() * 26)];
+      obs.push({ x: W + 20, s: 44 + Math.random() * 10, ch, passed: false });
+      spawnIn = .9 + Math.random() * 1.1 - Math.min(.4, (speed - 330) / 900);
+    }
+    clouds.forEach(c => { c.x -= speed * .15 * dt * c.s; if (c.x < -120) c.x = W + 60; });
+    const px = pip.x, pw = 40, py = ground() - pip.y;
+    for (const o of obs) {
+      o.x -= speed * dt;
+      const top = ground() - o.s;
+      if (o.x < px + pw - 8 && o.x + o.s > px + 8 && py - 10 > top) { draw(); return stop(); }
+      if (!o.passed && o.x + o.s < px) { o.passed = true; score++; collected = (collected + o.ch).slice(-10); scoreEl.textContent = score; collEl.textContent = collected; }
+    }
+    obs = obs.filter(o => o.x > -80);
+    draw();
+    if (running) raf = requestAnimationFrame(loop);
+  }
+  function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function draw(){
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    (clouds || []).forEach(c => { ctx.fillStyle = '#f0f0f3'; ctx.beginPath(); ctx.arc(c.x, c.y + 20, 18 * c.s, 0, 7); ctx.arc(c.x + 22 * c.s, c.y + 12, 24 * c.s, 0, 7); ctx.arc(c.x + 50 * c.s, c.y + 20, 18 * c.s, 0, 7); ctx.fill(); });
+    ctx.strokeStyle = '#d2d2d7'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x <= W; x += 8) ctx.lineTo(x, ground() + 2 + Math.sin((x + (running ? performance.now() * .2 : 0)) / 40) * 2);
+    ctx.stroke();
+    (obs || []).forEach(o => {
+      const top = ground() - o.s, v = VOW.includes(o.ch);
+      ctx.fillStyle = v ? '#b1223a' : '#1b76b6'; rr(o.x + 3, top + 5, o.s, o.s, 10); ctx.fill();
+      ctx.fillStyle = v ? '#ef3e52' : '#35a8e8'; rr(o.x, top, o.s, o.s, 10); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `600 ${Math.round(o.s * .7)}px Fredoka, Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(o.ch, o.x + o.s / 2, top + o.s / 2 + 2);
+    });
+    if (pip) {
+      const h = pip.h, w = h * 590 / 900, y = ground() - pip.y - h + 6;
+      ctx.fillStyle = '#0000001a'; ctx.beginPath(); ctx.ellipse(pip.x + 20, ground() + 4, 22 - Math.min(14, pip.y / 12), 5, 0, 0, 7); ctx.fill();
+      if (pipImg.complete && pipImg.naturalWidth) ctx.drawImage(pipImg, pip.x - 4, y, w, h);
+      else { ctx.fillStyle = '#f4c243'; ctx.fillRect(pip.x, y + 30, 40, 50); }
+    }
+  }
+  startBtn.addEventListener('click', start);
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); if (running) jump(); else start(); });
+  cv.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.key === 'ArrowUp') { e.preventDefault(); if (running) jump(); else start(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && running) pause(); });
+  pipImg.addEventListener('load', () => { if (!running) draw(); });
+  addEventListener('resize', size);
+  size(); reset(); draw();
+})();
+</script>
+</body>
+</html>
