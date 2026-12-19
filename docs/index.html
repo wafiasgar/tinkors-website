@@ -65,9 +65,6 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
 .wb-in{position:absolute;inset:16px;border-radius:18px;overflow:hidden;background-color:#f7fbfe;background-image:radial-gradient(circle,rgba(35,29,58,.09) 1.4px,transparent 1.8px);background-size:44px 44px;background-position:22px 22px}
 .wb-head{position:absolute;left:26px;top:14px;z-index:3;pointer-events:none}
 .wb-note{margin:0;font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;font-size:clamp(22px,2.2vw,30px);color:#1b76b6;transform:rotate(-2deg);white-space:nowrap}
-.wb-offer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:15px;font-weight:700;color:#5d5874}
-.wb-offer b{color:var(--ink);font-weight:800}
-.wb-buy{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;background:var(--ink);color:var(--cream);font-weight:800;font-size:14px;text-decoration:none}
 .hero .wordmark{color:var(--ink);font-size:min(25vw,42svh);bottom:-.07em;z-index:1}
 .hero .wordmark span{transition:color .15s}
 .hero .wordmark span.target{color:var(--teal)}
@@ -273,8 +270,6 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
   .wb-in{inset:10px;border-radius:14px}
   .wb-head{left:14px;right:128px;top:10px}
   .wb-note{font-size:19px;line-height:1.1;white-space:normal}
-  .wb-offer{margin-top:8px;font-size:13px;gap:6px 10px}
-  .wb-buy{padding:7px 12px;font-size:13px}
   .tray{top:8px;right:8px;width:112px;gap:2px}
   .slot-mk{width:118px;height:34px}
   .slot-er{width:80px;height:46px}
@@ -319,7 +314,6 @@ body.on-light .getkit:hover,body.on-dark-card .getkit:hover{background:rgba(255,
     <div class="wb"><div class="wb-in" id="wbIn">
       <div class="wb-head">
         <p class="wb-note" aria-hidden="true">Move the letters anywhere, or pick up the marker and write!</p>
-        <p class="wb-offer"><span><b>Magnetic Alphabet Learning Kit</b> · $34.99</span><a class="wb-buy" href="https://buy.stripe.com/test_3cI6oG8sS1go3x12DV77O00">Buy now <span aria-hidden="true">→</span></a></p>
       </div>
       <canvas class="ink" id="ink" role="img" aria-label="Whiteboard drawing"></canvas>
       <div class="tray" id="tray" role="toolbar" aria-label="Whiteboard tools">
