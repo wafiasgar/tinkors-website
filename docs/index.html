@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tinkors | Little minds. Big ideas.</title>
 <meta name="description" content="Tinkors makes playful learning toys and free learning games. Meet the Magnetic Alphabet Learning Kit, Tinkors Play and the Tinkors crew.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23613597'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='40' text-anchor='middle' fill='%23f4c243'%3Et%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/brand/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;700;800&family=Fredoka:wght@600&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -75,7 +77,7 @@ button,input{font:inherit;color:inherit}
   .nav.open{display:flex}
   .nav a{font-size:28px;padding:12px 0;border-radius:0}
   .nav .cta{margin:12px 0 0;text-align:center;padding:16px;border-radius:999px;font-size:20px}
-  .nav .play-btn{justify-content:center;margin:12px 0 0;padding:16px;font-size:20px}
+  .nav .play-btn{display:flex;justify-content:center;margin:12px 0 0;padding:16px;font-size:20px}
   .play-m{display:inline-flex;margin-left:auto;padding:10px 16px;font-size:15px}
   .play-m + .menu-btn{margin-left:0}
 }
@@ -216,7 +218,7 @@ button,input{font:inherit;color:inherit}
 .class-pic img{position:absolute;bottom:-4%;width:46%}
 .class-pic img.a{left:2%} .class-pic img.b{right:2%}
 .club .title{font-size:clamp(46px,6vw,88px)}
-.club .emoji{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--yellow) url("assets/nubi.webp") 50% 8%/150% auto no-repeat;vertical-align:-.04em;box-shadow:0 0 0 .05em var(--ink)}
+.club .emoji{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--yellow) url("assets/clay/nubi.webp") 52% 36%/175% auto no-repeat;vertical-align:-.04em;box-shadow:0 0 0 .05em var(--ink)}
 .form{display:flex;gap:10px;max-width:520px;margin:28px auto 0;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 0 #0000001a}
 .form input{flex:1;min-width:0;border:0;background:none;padding:0 18px;font:700 17px var(--body);outline:none}
 .form-note{margin-top:14px;font:700 14px var(--body)}
@@ -228,6 +230,8 @@ button,input{font:inherit;color:inherit}
 .ft{padding:70px 0 40px}
 .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
 .ft img{width:140px;height:auto}
+.ft-logo{display:flex;align-items:center;gap:10px}
+.ft .ft-mark{width:44px;filter:drop-shadow(0 2px 3px rgba(34,28,53,.2))}
 .ft .tag-line{margin-top:14px;font:800 18px var(--head);letter-spacing:-.02em}
 .ft h2{font:800 20px var(--head);letter-spacing:-.03em;margin-bottom:12px}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
@@ -240,7 +244,7 @@ button,input{font:inherit;color:inherit}
 .prod-wrap{padding:0 0 clamp(70px,9vw,120px)}
 .kitbox{margin:0 clamp(10px,1.6vw,22px);border-radius:36px;background:#fbf6ec;color:var(--ink);padding:clamp(70px,9vw,120px) 0 clamp(70px,9vw,110px)}
 .kitbox .pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
-.kitbox .gallery{position:sticky;top:96px}
+.kitbox .gallery{position:static}
 .kitbox .pstage{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#efe6d4}
 .kitbox .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 /* gallery from the live tinkors.com kit page: two photos, the drawn kit, the board with its size, the fridge and the crew */
@@ -343,6 +347,57 @@ button,input{font:inherit;color:inherit}
   .val .pic,.thumb{aspect-ratio:4/3}
   .val .pic img,.thumb img{width:42%}
 }
+
+/* ---------- scenic hero (Moki's Meadow clay diorama, after clay.com) ---------- */
+.hd{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 clamp(12px,2vw,30px);pointer-events:none}
+.hd-in{pointer-events:auto;height:60px;max-width:1480px;padding:0 8px 0 22px;border-radius:0 0 18px 18px;background:#fff;border:1px solid #ebe7df;border-top:0;box-shadow:0 4px 18px rgba(30,34,40,.06)}
+/* clay.com-style bar: links sit beside the logo, the two buttons on the right */
+.hd .nav{margin-left:24px;flex:1;align-items:center;gap:0}
+.hd .logo{display:flex;align-items:center;gap:8px}
+.hd .logo img{width:100px}
+.hd .logo .logo-mark{width:32px;height:auto;filter:drop-shadow(0 1px 2px rgba(34,28,53,.22));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hd .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
+.hd .nav{justify-content:flex-end}
+.hd .nav li.push{margin-left:14px}
+.hd .nav a{font:700 15px/1 var(--head);letter-spacing:-.01em;padding:9px 12px;border-radius:10px}
+.hd .nav a:hover{background:#f4f1ea}
+.hd .play-btn,.hd .nav .play-btn{background:#f2efe7;color:var(--ink);box-shadow:none;border-radius:11px;padding:11px 16px;margin-left:6px;font:700 15px/1 var(--head)}
+.hd .play-btn:hover,.hd .nav .play-btn:hover{background:#e9e4d8;transform:none}
+.hd .play-btn svg{width:10px;height:10px}
+.hd .nav .cta{background:var(--ink);color:#fff;border-radius:11px;padding:11px 18px;margin-left:6px;font:700 15px/1 var(--head)}
+.hd .nav .cta:hover{background:#000}
+.hd .menu-btn{border-radius:11px;padding:10px 15px;font-size:14px}
+.hero.scenic{margin-top:-60px;padding:calc(60px + clamp(200px,31vw,470px)) 0 0;color:#fffdf7;
+  --iw:max(100vw,1300px);
+  background:linear-gradient(180deg,rgba(36,85,44,0) 46%,rgba(36,85,44,.45) 66%,rgba(36,85,44,.86) 84%,#24552c 96%) 50% 0/var(--iw) calc(var(--iw) * .5581 + 6px) no-repeat,
+    url("assets/hero/meadow.webp") 50% 0/var(--iw) calc(var(--iw) * .5581) no-repeat #24552c}
+.hero.scenic .peek{margin-top:clamp(20px,3vh,40px)}
+.hero.scenic h1{font-size:clamp(48px,7.2vw,104px)}
+.hero.scenic::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(28px,3.4vw,48px);background:#fff;border-radius:clamp(28px,3.4vw,48px) clamp(28px,3.4vw,48px) 0 0;z-index:2}
+.hero.scenic .peek{z-index:1}
+.hero.scenic::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 50% 62%,rgba(20,50,26,.28),transparent 70%)}
+.hero.scenic>*{position:relative}
+.hero.scenic h1{color:#fffdf7;text-shadow:0 6px 30px rgba(10,30,14,.35)}
+.hero.scenic .burst{color:#fffdf7}
+.hero.scenic .sub{color:#eaf5e6;text-shadow:0 2px 12px rgba(10,30,14,.4)}
+.hero.scenic .pill{background:#fffdf7;color:var(--ink)}
+.hero.scenic .pill:hover{background:#fff}
+.hero.scenic .pill.light{background:var(--yellow);color:var(--ink);box-shadow:none!important}
+.hero.scenic .pill.light:hover{background:#ffcb2e}
+@media (max-width:860px){
+  .hd-in{height:60px;padding:0 10px 0 18px}
+  .nav{top:68px;left:var(--pad);right:var(--pad);border-radius:24px;border:0;box-shadow:0 12px 30px rgba(22,48,28,.18)}
+  .hd-in{height:54px;padding:0 6px 0 16px;border-radius:0 0 16px 16px}
+  .hd .logo img{width:88px}
+  .hd .logo .logo-mark{width:28px}
+  .hd .nav{margin-left:0;top:62px;align-items:stretch}
+  .hd .nav li.push{margin-left:0}
+  .hd .nav a{font-size:28px;padding:12px 0;border-radius:0}
+  .hd .nav .play-btn,.hd .nav .cta{display:flex;justify-content:center;margin:12px 0 0;padding:16px;font-size:20px;border-radius:16px}
+  .hd .play-m{padding:10px 13px;font-size:14px;margin-left:auto}
+  .hero.scenic{--iw:max(100vw,820px);background-position:50% 0,64% 0;margin-top:-54px;padding-top:calc(54px + clamp(170px,46vw,300px))}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.hero .w{opacity:1!important;transform:none!important}
@@ -358,6 +413,9 @@ button,input{font:inherit;color:inherit}
 
 /* ---------- hero: a big magnetic whiteboard ---------- */
 .wbsec{position:relative;padding:0}
+.wb-head{text-align:center;padding:clamp(18px,3vw,40px) 0 clamp(22px,3vw,40px)}
+.wb-head .title{font-size:clamp(40px,6vw,84px)}
+.wb-head .lede{max-width:620px;margin-inline:auto;color:var(--ink-2)}
 .wbboard{position:relative;height:calc(clamp(420px,60vh,580px) + 44px);margin:0 max(calc(-1 * var(--pad)),calc((100% - 880px - 2 * var(--pad)) / 2));overflow:hidden;
   --blue-foam:#2b8de0;--blue-foam-dk:#165f9e;--red-foam:#ef3e52;--red-foam-dk:#b1223a;--yellow:#f4c243;--teal:#4da99e}
 .wbboard .wb{position:absolute;inset:0 var(--pad) 44px;border-radius:30px;background:#e3ecf5;border:3px solid #b7c8da;box-shadow:0 16px 28px rgba(34,28,53,.16)}
@@ -424,7 +482,7 @@ button,input{font:inherit;color:inherit}
 
 <header class="hd">
   <div class="hd-in">
-    <a class="logo" href="#" aria-label="Tinkors, back to the top"><img src="assets/play/tinkors-logo.webp" alt="Tinkors" width="420" height="106"></a>
+    <a class="logo" href="#" aria-label="Tinkors, back to the top"><img class="logo-mark" src="assets/brand/symbol-112.webp" alt="" width="32" height="32"><img src="assets/play/tinkors-logo.webp" alt="Tinkors" width="420" height="106"></a>
     <a class="play-btn play-m" href="/mokis-meadow/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play</a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <ul class="nav" id="nav">
@@ -433,40 +491,45 @@ button,input{font:inherit;color:inherit}
       <li><a href="#crew">The crew</a></li>
       <li><a href="#classroom">Teachers</a></li>
       <li><a href="mailto:hello@tinkors.com">Contact</a></li>
-      <li><a class="play-btn" href="/mokis-meadow/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play</a></li>
+      <li class="push"><a class="play-btn" href="/mokis-meadow/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Play</a></li>
       <li><a class="cta" href="https://buy.stripe.com/test_3cI6oG8sS1go3x12DV77O00">Buy now</a></li>
     </ul>
   </div>
 </header>
 
+
 <main id="main">
 
 <!-- ===== HERO ===== -->
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero scenic" aria-labelledby="hero-title">
   <div class="wrap">
     <h1 class="display" id="hero-title">
       <span class="line"><span class="w">Little</span> <span class="w">minds,</span></span>
       <span class="line"><span class="w">big</span> <span class="w">id<span class="sticker"><span class="tile v">e</span></span>as</span> <span class="w">&amp;</span></span>
       <span class="line"><span class="w">lots</span> <span class="w">of</span> <span class="w" style="position:relative">letters<svg class="burst" aria-hidden="true"><use href="#i-burst"/></svg></span></span>
     </h1>
-    <p class="sub">Playful learning toys and free learning games for curious kids aged 3 to 12, and the grown-ups who play along.</p>
+    <p class="sub">Playful learning toys and free learning games for curious kids aged 4 and up, and the grown-ups who play along.</p>
     <div class="pills">
       <a class="pill" href="#product">Get the kit</a>
-      <a class="pill light" style="box-shadow:inset 0 0 0 2.5px var(--ink)" href="/mokis-meadow/">Play free games</a>
+      <a class="pill light" style="box-shadow:inset 0 0 0 2.5px var(--ink)" href="/mokis-meadow/">Play the game</a>
     </div>
   </div>
   <div class="peek" aria-label="The Tinkors crew">
-    <button type="button" data-go="0"><span class="say">“What if we built it?”</span><img src="assets/tiko.webp" alt="Tiko"></button>
-    <button type="button" data-go="1"><span class="say">“Let’s find out!”</span><img src="assets/moki.webp" alt="Moki"></button>
-    <button type="button" data-go="2"><span class="say">“Imagine if!”</span><img src="assets/pip.webp" alt="Pip"></button>
-    <button type="button" data-go="3"><span class="say">“One piece at a time.”</span><img src="assets/nubi.webp" alt="Nubi"></button>
+    <button type="button" data-go="0"><span class="say">“What if we built it?”</span><img src="assets/clay/tiko.webp" alt="Tiko"></button>
+    <button type="button" data-go="1"><span class="say">“Let’s find out!”</span><img src="assets/clay/moki.webp" alt="Moki"></button>
+    <button type="button" data-go="2"><span class="say">“Imagine if!”</span><img src="assets/clay/pip.webp" alt="Pip"></button>
+    <button type="button" data-go="3"><span class="say">“One piece at a time.”</span><img src="assets/clay/nubi.webp" alt="Nubi"></button>
   </div>
 </section>
 
 <!-- ===== WHITEBOARD (right under the hero: the crew peeks over its top edge) ===== -->
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="mk-kit" viewBox="-8 -4 194 40"><rect x="4" y="6" width="176" height="26" rx="13" fill="#2a1b52" opacity=".12"/><rect width="176" height="26" rx="13" fill="#fbfbfd" stroke="#d6d8e2" stroke-width="2"/><rect x="118" y="-2" width="64" height="30" rx="13" fill="#2f6fd1"/><rect x="110" y="1" width="8" height="24" fill="#2f6fd1" opacity=".55"/><rect x="-6" y="7" width="12" height="12" rx="4" fill="#2f6fd1"/><rect x="24" y="8" width="60" height="10" rx="5" fill="#2f6fd1" opacity=".18"/></symbol><symbol id="er-kit" viewBox="-2 -2 142 72"><rect x="5" y="22" width="132" height="44" rx="18" fill="#2a1b52" opacity=".14"/><rect y="14" width="132" height="44" rx="18" fill="#2c2b38"/><path d="M18 0h96a18 18 0 0 1 18 18v12a18 18 0 0 1-18 18h-96a18 18 0 0 1-18-18v-12a18 18 0 0 1 18-18z" fill="#e8364a"/><rect x="16" y="8" width="70" height="9" rx="4.5" fill="#fff" opacity=".35"/></symbol></svg>
-<section class="wbsec" id="whiteboard" aria-label="Magnetic whiteboard: drag the letters or write with the marker">
+<section class="wbsec" id="whiteboard" aria-labelledby="board-title">
   <div class="wrap">
+  <div class="wb-head center">
+    <h2 class="title rv" id="board-title">Try the magnetic board</h2>
+    <p class="lede rv">Drag the letters to spell a word, or grab the marker and draw. Just like the board in the kit.</p>
+  </div>
   <div class="wbboard" aria-label="Tinkors magnetic whiteboard: drag the letters or write with the marker">
     <div class="wb"><div class="wb-in" id="wbIn">
         <p class="wb-note" aria-hidden="true">Move the letters anywhere, or pick up the marker and write!</p>
@@ -490,28 +553,28 @@ button,input{font:inherit;color:inherit}
     <p class="lede rv">New games, new kits and first-word wins</p>
     <div class="cards">
       <article class="card rv">
-        <div class="thumb" style="background:#ffc9d9"><span class="chip">Gift guide</span><span class="tiles"><span class="tile">j</span><span class="tile v">o</span><span class="tile">y</span></span><img src="assets/pip.webp" alt=""></div>
+        <div class="thumb" style="background:#ffc9d9"><span class="chip">Gift guide</span><span class="tiles"><span class="tile">j</span><span class="tile v">o</span><span class="tile">y</span></span><img src="assets/clay/pip.webp" alt=""></div>
         <time datetime="2026-12-12">2026-12-12</time>
         <h3>First words under the tree</h3>
         <p>Our holiday guide to gifts that get little readers spelling, sorting and giggling all season long.</p>
         <a class="pill sm" href="#holiday">Read more</a>
       </article>
       <article class="card rv">
-        <div class="thumb" style="background:#bfe6b4"><span class="chip">New in Play</span><img src="assets/moki.webp" alt=""></div>
+        <div class="thumb" style="background:#bfe6b4"><span class="chip">New in Play</span><img src="assets/clay/moki.webp" alt=""></div>
         <time datetime="2026-11-29">2026-11-29</time>
         <h3>Moki can talk now!</h3>
         <p>Every letter round in Moki’s Meadow now has a real recorded voice to cheer kids on and sound things out.</p>
         <a class="pill sm" href="/mokis-meadow/">Play it <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="card rv">
-        <div class="thumb" style="background:#c3dbff"><span class="chip">Free to play</span><img src="assets/nubi.webp" alt=""></div>
+        <div class="thumb" style="background:#c3dbff"><span class="chip">Free to play</span><img src="assets/clay/nubi.webp" alt=""></div>
         <time datetime="2026-11-24">2026-11-24</time>
         <h3>Tinkors Play is open</h3>
         <p>Four little worlds of learning games, one for each of the crew. Open a browser and start tinkering.</p>
         <a class="pill sm" href="/mokis-meadow/">Explore <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="card rv">
-        <div class="thumb" style="background:#ffe7a3"><span class="chip">Our first kit</span><span class="tiles"><span class="tile">A</span><span class="tile">b</span><span class="tile">c</span></span><img src="assets/tiko.webp" alt=""></div>
+        <div class="thumb" style="background:#ffe7a3"><span class="chip">Our first kit</span><span class="tiles"><span class="tile">A</span><span class="tile">b</span><span class="tile">c</span></span><img src="assets/clay/tiko.webp" alt=""></div>
         <time datetime="2026-11-24">2026-11-24</time>
         <h3>Say hello to 234 letters</h3>
         <p>The Magnetic Alphabet Learning Kit is here: soft foam letters, a two-sided board and a home for every letter.</p>
@@ -601,10 +664,10 @@ button,input{font:inherit;color:inherit}
         <a class="pill" id="bl" href="/mokis-meadow/">Play now</a>
       </div>
       <div class="crew" id="crewRow">
-        <button class="mate" type="button" aria-pressed="false" data-i="0"><span class="tag">Tiko</span><img src="assets/tiko.webp" alt="Tiko the Inventor"></button>
-        <button class="mate" type="button" aria-pressed="false" data-i="1"><span class="tag">Moki</span><img src="assets/moki.webp" alt="Moki the Explorer"></button>
-        <button class="mate" type="button" aria-pressed="false" data-i="2"><span class="tag">Pip</span><img src="assets/pip.webp" alt="Pip the Dreamer"></button>
-        <button class="mate" type="button" aria-pressed="false" data-i="3"><span class="tag">Nubi</span><img src="assets/nubi.webp" alt="Nubi the Thinker"></button>
+        <button class="mate" type="button" aria-pressed="false" data-i="0"><span class="tag">Tiko</span><img src="assets/clay/tiko.webp" alt="Tiko the Inventor"></button>
+        <button class="mate" type="button" aria-pressed="false" data-i="1"><span class="tag">Moki</span><img src="assets/clay/moki.webp" alt="Moki the Explorer"></button>
+        <button class="mate" type="button" aria-pressed="false" data-i="2"><span class="tag">Pip</span><img src="assets/clay/pip.webp" alt="Pip the Dreamer"></button>
+        <button class="mate" type="button" aria-pressed="false" data-i="3"><span class="tag">Nubi</span><img src="assets/clay/nubi.webp" alt="Nubi the Thinker"></button>
       </div>
     </div>
   </div>
@@ -629,8 +692,8 @@ button,input{font:inherit;color:inherit}
         <div class="row"><span class="tile">h</span><span class="tile v">u</span><span class="tile">g</span><span class="tile">s</span></div>
         <span class="scrawl">to: Grandma ♥</span>
       </div>
-      <img class="c1" src="assets/moki.webp" alt="">
-      <img class="c2" src="assets/pip.webp" alt="">
+      <img class="c1" src="assets/clay/moki.webp" alt="">
+      <img class="c2" src="assets/clay/pip.webp" alt="">
     </div>
     <p class="big-copy rv" style="text-align:left">Looking for a gift that keeps on giving? The Magnetic Alphabet Learning Kit turns the fridge into a message board and the kitchen table into a spelling bee.</p>
     <p class="big-copy rv" style="text-align:left">Leave a note for Santa, spell everyone’s name for the place cards, then swap one letter and see what new word appears. Happy tinkering!</p>
@@ -655,7 +718,7 @@ button,input{font:inherit;color:inherit}
           <span class="tile">v</span><span class="tile">w</span><span class="tile">x</span><span class="tile">y</span><span class="tile">z</span><span class="tile" style="background:var(--purple)">!</span><span class="tile" style="background:var(--purple)">?</span>
         </div>
         <div class="price"><span><b>234</b>letters<br>inside!</span></div>
-        <img src="assets/tiko.webp" alt="">
+        <img src="assets/clay/tiko.webp" alt="">
       </div>
     </div>
   </div>
@@ -667,19 +730,19 @@ button,input{font:inherit;color:inherit}
     <h2 class="title rv" id="values-title">What we play for</h2>
     <div class="values">
       <article class="val b-yellow rv">
-        <div class="pic"><img src="assets/tiko.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig1"/></svg></div>
+        <div class="pic"><img src="assets/clay/tiko.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig1"/></svg></div>
         <h3>Curiosity</h3><p>Every toy starts with a question a child wants to answer.</p><span class="hand">what if…?</span>
       </article>
       <article class="val b-pink rv">
-        <div class="pic"><img src="assets/pip.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig2"/></svg></div>
+        <div class="pic"><img src="assets/clay/pip.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig2"/></svg></div>
         <h3>Creativity</h3><p>No single right way to play. Build it, break it, build it again.</p><span class="hand">look what I made!</span>
       </article>
       <article class="val b-orange rv">
-        <div class="pic"><img src="assets/moki.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig3"/></svg></div>
+        <div class="pic"><img src="assets/clay/moki.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig3"/></svg></div>
         <h3>Real skills</h3><p>Phonics, fine motor control and focus, hiding inside the fun.</p><span class="hand">c · a · t = cat!</span>
       </article>
       <article class="val b-blue rv">
-        <div class="pic"><img src="assets/nubi.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig4"/></svg></div>
+        <div class="pic"><img src="assets/clay/nubi.webp" alt=""><svg class="doodle" aria-hidden="true"><use href="#i-squig4"/></svg></div>
         <h3>Confidence</h3><p>Small wins add up to big beliefs in big ideas.</p><span class="hand">I did it!</span>
       </article>
     </div>
@@ -699,10 +762,10 @@ button,input{font:inherit;color:inherit}
       <a class="pill" href="/mokis-meadow/">Play now</a>
     </div>
     <div class="worlds rv">
-      <a class="world w-tiko" href="#whiteboard"><img src="assets/tiko.webp" alt=""><b>Tiko’s Workshop</b><small>Build &amp; problem-solve</small></a>
-      <a class="world w-moki" href="/mokis-meadow/"><img src="assets/moki.webp" alt=""><b>Moki’s Meadow</b><small>Letters &amp; sounds</small></a>
-      <a class="world w-pip" href="#whiteboard"><img src="assets/pip.webp" alt=""><b>Pip’s Studio</b><small>Create &amp; imagine</small></a>
-      <a class="world w-nubi" href="#whiteboard"><img src="assets/nubi.webp" alt=""><b>Nubi’s World</b><small>Logic &amp; kindness</small></a>
+      <a class="world w-tiko" href="#whiteboard"><img src="assets/clay/tiko.webp" alt=""><b>Tiko’s Workshop</b><small>Build &amp; problem-solve</small></a>
+      <a class="world w-moki" href="/mokis-meadow/"><img src="assets/clay/moki.webp" alt=""><b>Moki’s Meadow</b><small>Letters &amp; sounds</small></a>
+      <a class="world w-pip" href="#whiteboard"><img src="assets/clay/pip.webp" alt=""><b>Pip’s Studio</b><small>Create &amp; imagine</small></a>
+      <a class="world w-nubi" href="#whiteboard"><img src="assets/clay/nubi.webp" alt=""><b>Nubi’s World</b><small>Logic &amp; kindness</small></a>
     </div>
     <div class="chips rv"><span>▶ Plays in the browser</span><span>✦ Nothing to download</span><span>♥ Free to play</span></div>
   </div>
@@ -734,8 +797,8 @@ button,input{font:inherit;color:inherit}
     <div class="art rv">
       <div class="class-pic" aria-hidden="true">
         <div class="chalk"><span class="tile">c</span><span class="tile v">a</span><span class="tile">t</span></div>
-        <img class="a" src="assets/moki.webp" alt="">
-        <img class="b" src="assets/nubi.webp" alt="" style="transform:scaleX(-1)">
+        <img class="a" src="assets/clay/moki.webp" alt="">
+        <img class="b" src="assets/clay/nubi.webp" alt="" style="transform:scaleX(-1)">
       </div>
     </div>
     <div class="txt rv">
@@ -753,9 +816,9 @@ button,input{font:inherit;color:inherit}
     <div class="art rv">
       <div class="club-art" aria-hidden="true">
         <svg class="heart" viewBox="0 0 64 60"><use href="#i-heart"/></svg>
-        <img src="assets/tiko.webp" alt="" style="left:4%;bottom:-6%">
-        <img src="assets/pip.webp" alt="" style="right:2%;bottom:-2%;width:40%">
-        <img src="assets/moki.webp" alt="" style="left:30%;top:4%;width:34%;transform:rotate(-6deg)">
+        <img src="assets/clay/tiko.webp" alt="" style="left:4%;bottom:-6%">
+        <img src="assets/clay/pip.webp" alt="" style="right:2%;bottom:-2%;width:40%">
+        <img src="assets/clay/moki.webp" alt="" style="left:30%;top:4%;width:34%;transform:rotate(-6deg)">
       </div>
     </div>
     <div class="txt rv">
@@ -777,7 +840,7 @@ button,input{font:inherit;color:inherit}
   <div class="wrap">
     <div class="ft-grid">
       <div>
-        <img src="assets/play/tinkors-logo.webp" alt="Tinkors" width="420" height="106">
+        <div class="ft-logo"><img class="ft-mark" src="assets/brand/symbol-112.webp" alt="" width="44" height="44"><img src="assets/play/tinkors-logo.webp" alt="Tinkors" width="420" height="106"></div>
         <p class="tag-line">Little minds. Big ideas.</p>
       </div>
       <div>

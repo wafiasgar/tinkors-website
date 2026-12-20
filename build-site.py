@@ -64,12 +64,15 @@ def main():
     g = open(gp, encoding='utf-8').read()
     g = re.sub(r'<meta name="claude:search"[^>]*>\n', '', g)
     g = g.replace('<title>Moki\'s Meadow</title>', '<title>Moki\'s Meadow | Tinkors</title>')
+    g = re.sub(r'<link rel="icon"[^>]*>\n?', '', g)
+    g = g.replace('</title>', '</title>\n<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">\n<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">', 1)
     g = g.replace('<div class="small">Wonderwood · town 1 · first playable</div>',
                   '<div class="small">Wonderwood · town 1 · first playable</div>\n'
                   '    <a class="small" href="/" style="display:inline-block;margin-top:10px;color:inherit">← Back to tinkors.com</a>')
     open(gp, 'w', encoding='utf-8').write(g)
     n_game = sum(len(f) for _, _, f in os.walk(g_out))
 
+    shutil.copy(os.path.join(ROOT, 'brand', 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
