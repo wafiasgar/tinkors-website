@@ -2,7 +2,8 @@
 """Build the static tinkors.com site into docs/ (served by GitHub Pages).
 
 Since 2026-12-19 the site is the playful home page plus the first playable
-game, Moki's Meadow (games/mokis-meadow, served at /mokis-meadow/). The home page is
+game, Moki's Meadow (games/mokis-meadow, served at /play/; the old /mokis-meadow/
+address redirects there). The home page is
 (home-playful-mockup.html), with the whiteboard and the Magnetic Alphabet
 Learning Kit section, served as the home page. The earlier pages (home, kit,
 about, the kit page in kit-product-mockup.html) and the Play games are no longer
@@ -25,13 +26,14 @@ LINKS = [
     ('href="kit.html#get"', 'href="#product"'),
     ('href="kit.html"', 'href="#product"'),
     ('href="about.html"', 'href="#product"'),
-] + [(f'https://www.tinkors.com/{g}', '/mokis-meadow/')
+] + [(f'https://www.tinkors.com/{g}', '/play/')
      for g in ('play', 'mokis-forest')
 ] + [(f'https://www.tinkors.com/{g}', '#whiteboard')
      for g in ('tikos-workshop', 'pips-studio', 'nubis-world')]
-# the first playable game, Moki's Meadow, is copied whole to /mokis-meadow/
+# the first playable game, Moki's Meadow, is copied whole to /play/
 GAME = os.path.join(ROOT, 'games', 'mokis-meadow')
-GAME_URL = 'mokis-meadow'
+GAME_URL = 'play'
+OLD_GAME_URLS = ('mokis-meadow',)  # earlier addresses that now redirect to /play/
 ASSET = re.compile(r'assets/[a-z0-9/_-]+\.(?:webp|png|jpg|svg|mp3)')
 
 
@@ -73,6 +75,14 @@ def main():
     n_game = sum(len(f) for _, _, f in os.walk(g_out))
 
     shutil.copy(os.path.join(ROOT, 'brand', 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
+    for old in OLD_GAME_URLS:
+        os.makedirs(os.path.join(OUT, old), exist_ok=True)
+        open(os.path.join(OUT, old, 'index.html'), 'w', encoding='utf-8').write(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            f'<title>Moki\'s Meadow | Tinkors</title><link rel="canonical" href="https://{DOMAIN}/{GAME_URL}/">'
+            f'<meta http-equiv="refresh" content="0; url=/{GAME_URL}/">'
+            f'<script>location.replace("/{GAME_URL}/"+location.search+location.hash)</script></head>'
+            f'<body><p>Moki\'s Meadow has moved to <a href="/{GAME_URL}/">tinkors.com/{GAME_URL}</a>.</p></body></html>')
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
